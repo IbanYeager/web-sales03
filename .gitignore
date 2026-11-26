@@ -1,0 +1,7 @@
+.chrome-test-profile
+node_modules
+*.zip
+*.bat
+*.log
+.vercel
+*.tmp

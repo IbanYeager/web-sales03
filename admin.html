@@ -1,0 +1,3876 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard Admin & Control Center — Tunas Toyota Kiara Condong</title>
+  <link rel="icon" type="image/x-icon" href="favicon.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+
+  <style>
+    :root {
+      --toyota-red: #EB0A1E;
+      --toyota-red-hover: #CC081A;
+      --toyota-red-light: rgba(235, 10, 30, 0.08);
+      --toyota-dark: #0F172A;
+      --sidebar-bg: #090D16;
+      --sidebar-card: #131B2E;
+      --sidebar-hover: rgba(255, 255, 255, 0.07);
+      --content-bg: #F8FAFC;
+      --card-bg: #FFFFFF;
+      --border-color: #E2E8F0;
+      --text-main: #0F172A;
+      --text-muted: #64748B;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+      --radius-xl: 24px;
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.05);
+      --shadow-md: 0 4px 14px rgba(15, 23, 42, 0.06);
+      --shadow-lg: 0 12px 28px rgba(15, 23, 42, 0.09);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    body {
+      background-color: var(--content-bg);
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ==========================================================================
+       LOGIN AUTHENTICATION SCREEN (SECURE GATE)
+       ========================================================================== */
+    .login-wrapper {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      width: 100vw;
+      height: 100vh;
+      background: radial-gradient(circle at 80% 20%, #1E293B 0%, #090D16 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      z-index: 9999;
+      overflow-y: auto;
+    }
+
+    .login-card {
+      background: rgba(15, 23, 42, 0.92);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: var(--radius-xl);
+      box-shadow: 0 30px 70px -15px rgba(0, 0, 0, 0.7), 0 0 45px rgba(235, 10, 30, 0.18);
+      width: 100%;
+      max-width: 460px;
+      padding: 2.75rem 2.25rem;
+      color: #FFFFFF;
+      position: relative;
+      animation: modalPopIn 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .login-card.shake {
+      animation: shakeCard 0.4s ease-in-out;
+    }
+
+    @keyframes shakeCard {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-8px); }
+      40%, 80% { transform: translateX(8px); }
+    }
+
+    .login-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(235, 10, 30, 0.18);
+      border: 1px solid rgba(235, 10, 30, 0.45);
+      color: #FFA4A4;
+      font-size: 0.725rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+      margin-bottom: 1.25rem;
+    }
+
+    .login-badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #EB0A1E;
+      box-shadow: 0 0 10px #EB0A1E;
+    }
+
+    .login-brand {
+      display: flex;
+      align-items: center;
+      gap: 1.15rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .login-logo-badge {
+      width: 52px;
+      height: 52px;
+      flex-shrink: 0;
+      border-radius: 12px;
+      box-shadow: 0 6px 20px rgba(235, 10, 30, 0.45);
+    }
+
+    .login-brand-text h2 {
+      font-size: 1.35rem;
+      font-weight: 900;
+      color: #FFFFFF;
+      letter-spacing: 0.04em;
+      line-height: 1.2;
+    }
+
+    .login-brand-text span {
+      font-size: 0.775rem;
+      color: #94A3B8;
+      display: block;
+      margin-top: 3px;
+      font-weight: 500;
+    }
+
+    .login-desc {
+      font-size: 0.825rem;
+      color: #94A3B8;
+      line-height: 1.5;
+      margin-bottom: 1.5rem;
+    }
+
+    .login-alert {
+      background: rgba(239, 68, 68, 0.15);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      color: #FCA5A5;
+      padding: 0.75rem 1rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.825rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      margin-bottom: 1.25rem;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .login-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+    }
+
+    .login-form label {
+      font-size: 0.825rem;
+      font-weight: 700;
+      color: #E2E8F0;
+      margin-bottom: 0.4rem;
+      display: block;
+    }
+
+    .input-icon-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .input-icon-wrap .input-icon {
+      position: absolute;
+      left: 1rem;
+      color: #64748B;
+      pointer-events: none;
+      transition: color 0.2s;
+    }
+
+    .input-icon-wrap .login-input {
+      width: 100%;
+      background: #0B1120;
+      border: 1px solid #334155;
+      color: #FFFFFF;
+      padding: 0.8rem 1rem 0.8rem 2.75rem;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      transition: all 0.2s;
+    }
+
+    .input-icon-wrap .login-input:focus {
+      border-color: var(--toyota-red);
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(235, 10, 30, 0.25);
+    }
+
+    .btn-toggle-eye {
+      position: absolute;
+      right: 0.75rem;
+      background: none;
+      border: none;
+      color: #94A3B8;
+      cursor: pointer;
+      padding: 0.4rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: color 0.2s;
+    }
+
+    .btn-toggle-eye:hover {
+      color: #FFFFFF;
+    }
+
+    .login-row-remember {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.825rem;
+      color: #94A3B8;
+    }
+
+    .remember-label {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      cursor: pointer;
+      user-select: none;
+    }
+
+
+    .btn-login-submit {
+      width: 100%;
+      padding: 0.9rem;
+      font-size: 0.95rem;
+      font-weight: 800;
+      border-radius: 12px;
+      background: var(--toyota-red);
+      color: #FFFFFF;
+      border: none;
+      box-shadow: 0 4px 20px rgba(235, 10, 30, 0.4);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      transition: all 0.2s ease;
+      margin-top: 0.35rem;
+    }
+
+    .btn-login-submit:hover {
+      background: var(--toyota-red-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 25px rgba(235, 10, 30, 0.5);
+    }
+
+    .login-footer-links {
+      text-align: center;
+      margin-top: 0.5rem;
+    }
+
+    .link-back-web {
+      color: #94A3B8;
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: color 0.2s;
+    }
+
+    .link-back-web:hover {
+      color: #FFFFFF;
+    }
+
+    /* ==========================================================================
+       DASHBOARD APP LAYOUT
+       ========================================================================== */
+    .admin-app-layout {
+      display: flex;
+      width: 100%;
+      min-height: 100vh;
+    }
+
+    /* SIDEBAR */
+    .admin-sidebar {
+      width: 275px;
+      background: linear-gradient(180deg, #090D16 0%, #0F172A 100%);
+      color: #FFFFFF;
+      padding: 1.5rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      z-index: 100;
+      border-right: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .sidebar-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      margin-bottom: 1.25rem;
+    }
+
+    .sidebar-logo-badge {
+      width: 40px;
+      height: 40px;
+      flex-shrink: 0;
+      border-radius: 10px;
+      box-shadow: 0 4px 14px rgba(235, 10, 30, 0.4);
+    }
+
+    .brand-title-group b {
+      display: block;
+      font-size: 0.95rem;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      color: #FFFFFF;
+      line-height: 1.2;
+    }
+
+    .brand-title-group span {
+      font-size: 0.725rem;
+      color: #94A3B8;
+      display: block;
+      margin-top: 3px;
+      font-weight: 500;
+    }
+
+    .sidebar-nav {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      flex-grow: 1;
+    }
+
+    .nav-label {
+      font-size: 0.6875rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #64748B;
+      padding: 0.85rem 0.75rem 0.35rem;
+    }
+
+    .nav-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.8rem 1rem;
+      background: none;
+      border: none;
+      color: #94A3B8;
+      font-size: 0.875rem;
+      font-weight: 600;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .nav-btn:hover {
+      background: var(--sidebar-hover);
+      color: #FFFFFF;
+      transform: translateX(3px);
+    }
+
+    .nav-btn.active {
+      background: var(--toyota-red);
+      color: #FFFFFF;
+      font-weight: 700;
+      box-shadow: 0 4px 16px rgba(235, 10, 30, 0.35);
+      transform: none;
+    }
+
+    .nav-btn-inner {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .nav-badge {
+      background: rgba(255, 255, 255, 0.2);
+      color: #FFFFFF;
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+    }
+
+    .sidebar-footer {
+      padding-top: 1.25rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .btn-back-web {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      width: 100%;
+      padding: 0.75rem 1rem;
+      background: rgba(255, 255, 255, 0.06);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-size: 0.825rem;
+      font-weight: 700;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      transition: all 0.2s;
+    }
+
+    .btn-back-web:hover {
+      background: rgba(255, 255, 255, 0.15);
+      border-color: #FFFFFF;
+    }
+
+    .btn-sidebar-logout {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      width: 100%;
+      padding: 0.75rem 1rem;
+      background: rgba(239, 68, 68, 0.12);
+      color: #F87171;
+      border: 1px solid rgba(239, 68, 68, 0.25);
+      font-size: 0.825rem;
+      font-weight: 700;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-sidebar-logout:hover {
+      background: #DC2626;
+      color: #FFFFFF;
+      border-color: #DC2626;
+    }
+
+    /* MAIN CONTENT */
+    .admin-main {
+      flex-grow: 1;
+      padding: 1.75rem 2rem;
+      overflow-y: auto;
+      min-width: 0;
+      width: calc(100% - 260px);
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+    }
+
+    .top-breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-bottom: 0.35rem;
+      font-weight: 600;
+    }
+
+    .bc-sep {
+      color: #CBD5E1;
+    }
+
+    .sys-badge-online {
+      background: rgba(16, 185, 129, 0.1);
+      color: #059669;
+      border: 1px solid rgba(16, 185, 129, 0.25);
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      margin-left: 0.35rem;
+    }
+
+    .top-bar-title h1 {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--toyota-dark);
+      letter-spacing: -0.02em;
+    }
+
+    .top-bar-title p {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      margin-top: 0.25rem;
+    }
+
+    .top-bar-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-top-preview {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: #FFFFFF;
+      border: 1px solid var(--border-color);
+      padding: 0.5rem 1rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-main);
+      text-decoration: none;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.2s;
+    }
+
+    .btn-top-preview:hover {
+      background: #F1F5F9;
+      border-color: #CBD5E1;
+      transform: translateY(-1px);
+    }
+
+    .btn-top-logout {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: rgba(239, 68, 68, 0.1);
+      border: 1px solid rgba(239, 68, 68, 0.25);
+      color: #DC2626;
+      padding: 0.5rem 1rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-top-logout:hover {
+      background: #DC2626;
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(220, 38, 38, 0.3);
+    }
+
+    .live-time-badge {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: #FFFFFF;
+      border: 1px solid var(--border-color);
+      padding: 0.5rem 1rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #475569;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .user-pill {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      background: #FFFFFF;
+      border: 1px solid var(--border-color);
+      padding: 0.4rem 1rem 0.4rem 0.55rem;
+      border-radius: 999px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .user-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--toyota-red);
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 0.875rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 2px 6px rgba(235, 10, 30, 0.3);
+    }
+
+    /* METRICS CARDS */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 2rem;
+    }
+
+    .metric-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 1.35rem 1.5rem;
+      box-shadow: var(--shadow-sm);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .metric-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .metric-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+    }
+
+    .metric-card.red::before { background: var(--toyota-red); }
+    .metric-card.green::before { background: #10B981; }
+    .metric-card.blue::before { background: #3B82F6; }
+    .metric-card.orange::before { background: #F59E0B; }
+
+    .metric-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.75rem;
+    }
+
+    .metric-label {
+      font-size: 0.825rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .metric-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .metric-card.red .metric-icon { background: rgba(235, 10, 30, 0.1); color: var(--toyota-red); }
+    .metric-card.green .metric-icon { background: rgba(16, 185, 129, 0.1); color: #10B981; }
+    .metric-card.blue .metric-icon { background: rgba(59, 130, 246, 0.1); color: #3B82F6; }
+    .metric-card.orange .metric-icon { background: rgba(245, 158, 11, 0.1); color: #F59E0B; }
+
+    .metric-value {
+      font-size: 1.85rem;
+      font-weight: 800;
+      color: var(--toyota-dark);
+      line-height: 1.2;
+    }
+
+    .metric-sub {
+      font-size: 0.785rem;
+      color: var(--text-muted);
+      margin-top: 0.35rem;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    /* CONTENT CARD */
+    .content-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 2rem;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .card-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--toyota-dark);
+    }
+
+    .card-subtitle {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 0.2rem;
+    }
+
+    .card-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .search-input {
+      padding: 0.55rem 0.95rem;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      width: 240px;
+      transition: all 0.2s;
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--toyota-red);
+      box-shadow: 0 0 0 3px rgba(235, 10, 30, 0.12);
+    }
+
+    .filter-select {
+      padding: 0.55rem 0.95rem;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      background: #FFFFFF;
+      color: var(--text-main);
+      cursor: pointer;
+    }
+
+    /* BUTTONS */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.55rem 1.15rem;
+      font-size: 0.85rem;
+      font-weight: 700;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s ease;
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: var(--toyota-red);
+      color: #FFFFFF;
+      box-shadow: 0 2px 8px rgba(235, 10, 30, 0.25);
+    }
+
+    .btn-primary:hover {
+      background: var(--toyota-red-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(235, 10, 30, 0.35);
+    }
+
+    .btn-outline {
+      background: #FFFFFF;
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+    }
+
+    .btn-outline:hover {
+      background: #F1F5F9;
+      border-color: #CBD5E1;
+    }
+
+    .btn-danger-sm {
+      background: #FEE2E2;
+      color: #DC2626;
+      border: 1px solid #FECACA;
+      padding: 0.45rem 0.8rem;
+      font-size: 0.775rem;
+      font-weight: 700;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-danger-sm:hover {
+      background: #DC2626;
+      color: #FFFFFF;
+    }
+
+    .btn-wa-sm {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: #10B981;
+      color: #FFFFFF;
+      padding: 0.4rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: all 0.2s;
+      box-shadow: 0 2px 6px rgba(16, 185, 129, 0.3);
+    }
+
+    .btn-wa-sm:hover {
+      background: #059669;
+      transform: translateY(-1px);
+    }
+
+    .btn-action-icon {
+      background: #F1F5F9;
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      padding: 0.4rem 0.65rem;
+      border-radius: 8px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+    }
+
+    .btn-action-icon:hover {
+      background: #E2E8F0;
+      color: #0F172A;
+    }
+
+    /* TABLE */
+    .table-responsive {
+      overflow-x: auto;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      background: #FFFFFF;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+      text-align: left;
+    }
+
+    thead th {
+      background: #F8FAFC;
+      padding: 0.75rem 0.75rem;
+      font-weight: 700;
+      color: #475569;
+      border-bottom: 1px solid var(--border-color);
+      white-space: nowrap;
+      position: sticky;
+      top: 0;
+      z-index: 5;
+    }
+
+    tbody tr {
+      border-bottom: 1px solid var(--border-color);
+      transition: background 0.15s ease;
+    }
+
+    tbody tr:hover {
+      background: #F8FAFC;
+    }
+
+    tbody tr:last-child {
+      border-bottom: none;
+    }
+
+    tbody td {
+      padding: 0.75rem 0.75rem;
+      vertical-align: middle;
+      color: var(--text-main);
+    }
+
+    .customer-avatar-sm {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #0F172A, #334155);
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 0.775rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .lead-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.725rem;
+      font-weight: 700;
+      background: #F1F5F9;
+      color: #475569;
+    }
+
+    .lead-badge.segera {
+      background: #FEE2E2;
+      color: #DC2626;
+      border: 1px solid rgba(235, 10, 30, 0.25);
+    }
+
+    .lead-badge.kredit {
+      background: #EFF6FF;
+      color: #2563EB;
+      border: 1px solid #BFDBFE;
+    }
+
+    .lead-badge.cash {
+      background: #ECFDF5;
+      color: #059669;
+      border: 1px solid #A7F3D0;
+    }
+
+    .lead-badge.tradein {
+      background: #F3E8FF;
+      color: #7E22CE;
+      border: 1px solid #E9D5FF;
+    }
+
+    .status-select {
+      padding: 0.35rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.775rem;
+      font-weight: 700;
+      border: 1px solid transparent;
+      cursor: pointer;
+      outline: none;
+      transition: all 0.2s;
+    }
+
+    .status-select.status-baru {
+      background: #FEF3C7;
+      color: #92400E;
+      border-color: #FCD34D;
+    }
+
+    .status-select.status-followup {
+      background: #EFF6FF;
+      color: #1E40AF;
+      border-color: #BFDBFE;
+    }
+
+    .status-select.status-deal {
+      background: #ECFDF5;
+      color: #065F46;
+      border-color: #A7F3D0;
+    }
+
+    .status-select.status-batal {
+      background: #FEF2F2;
+      color: #991B1B;
+      border-color: #FECACA;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 3rem 1rem !important;
+      color: var(--text-muted);
+    }
+
+    /* TAB PANES */
+    .tab-pane {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .tab-pane.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* FORM STYLES */
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .form-group label {
+      font-size: 0.825rem;
+      font-weight: 700;
+      color: #334155;
+    }
+
+    .form-control {
+      padding: 0.65rem 0.95rem;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      font-size: 0.875rem;
+      transition: all 0.2s;
+      background: #FFFFFF;
+      color: var(--text-main);
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--toyota-red);
+      box-shadow: 0 0 0 3px rgba(235, 10, 30, 0.12);
+    }
+
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    /* MODAL OVERLAY */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(15, 23, 42, 0.6);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      z-index: 2000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #FFFFFF;
+      border-radius: var(--radius-lg);
+      box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.25);
+      width: 100%;
+      max-width: 650px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 2rem;
+      border: 1px solid var(--border-color);
+      animation: modalPopIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .modal-header-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.5rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .modal-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--toyota-dark);
+    }
+
+    .modal-close-icon {
+      background: none;
+      border: none;
+      font-size: 1.25rem;
+      color: #94A3B8;
+      cursor: pointer;
+      padding: 0.35rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      transition: all 0.2s;
+    }
+
+    .modal-close-icon:hover {
+      color: var(--toyota-red);
+      background: #FEE2E2;
+    }
+
+    /* TOAST */
+    .toast-container {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      z-index: 99999;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .toast {
+      background: #0F172A;
+      color: #FFFFFF;
+      padding: 0.85rem 1.25rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+      border-left: 4px solid var(--toyota-red);
+      animation: slideToast 0.3s ease;
+    }
+
+    @keyframes slideToast {
+      from { transform: translateX(100%); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+
+    @media (max-width: 900px) {
+      .admin-app-layout {
+        flex-direction: column;
+      }
+
+      .admin-sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+        padding: 1.25rem;
+      }
+
+      .sidebar-nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+      }
+
+      .nav-btn {
+        width: auto;
+        padding: 0.6rem 0.95rem;
+      }
+
+      .nav-label {
+        display: none;
+      }
+
+      .admin-main {
+        padding: 1.25rem;
+      }
+
+      .form-grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- =========================================================================
+       ADMIN LOGIN SCREEN (SECURE AUTHENTICATION GATE)
+       ========================================================================= -->
+  <div id="adminLoginScreen" class="login-wrapper">
+    <div class="login-card">
+      <div class="login-header">
+        <div class="login-badge">
+          <span class="login-badge-dot"></span>
+          PORTAL KHUSUS INTERNAL & SALES
+        </div>
+        <div class="login-brand">
+          <img src="assets/icons/toyota_badge_icon.svg" alt="Toyota Logo" class="login-logo-badge" />
+          <div class="login-brand-text">
+            <h2>TUNAS TOYOTA</h2>
+            <span>Control Center &bull; Kiara Condong</span>
+          </div>
+        </div>
+        <p class="login-desc">Masukkan ID Pengguna dan Kata Sandi keamanan untuk mengakses data kuesioner calon pembeli dan pengaturan showroom.</p>
+      </div>
+
+      <!-- Alert Message Box -->
+      <div id="loginAlertBox" class="login-alert" style="display: none;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="12" y1="8" x2="12" y2="12"></line>
+          <line x1="12" y1="16" x2="12.01" y2="16"></line>
+        </svg>
+        <span id="loginAlertMsg">Username atau Password tidak valid!</span>
+      </div>
+
+      <!-- Login Form -->
+      <form id="adminLoginForm" class="login-form">
+        <div class="form-group">
+          <label for="loginUsername">ID Pengguna / Username</label>
+          <div class="input-icon-wrap">
+            <svg class="input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+            <input type="text" id="loginUsername" class="form-control login-input" placeholder="Masukkan username admin" required autocomplete="username" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <label for="loginPassword">Kata Sandi / PIN Keamanan</label>
+            <span style="font-size: 0.75rem; color: #94A3B8;">Terenkripsi 256-bit</span>
+          </div>
+          <div class="input-icon-wrap">
+            <svg class="input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
+            <input type="password" id="loginPassword" class="form-control login-input" placeholder="Masukkan password" required autocomplete="current-password" />
+            <button type="button" id="btnTogglePassword" class="btn-toggle-eye" title="Lihat/Sembunyikan Password">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="login-row-remember">
+          <label class="remember-label">
+            <input type="checkbox" id="loginRememberMe" checked />
+            <span>Ingat sesi login di perangkat ini</span>
+          </label>
+        </div>
+
+        <button type="submit" id="btnLoginSubmit" class="btn-login-submit">
+          <span>Masuk ke Control Center</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </button>
+
+        <div class="login-footer-links">
+          <a href="index.html" class="link-back-web">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+            <span>Kembali ke Website Showroom</span>
+          </a>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       DASHBOARD APP WRAPPER (HIDDEN UNTIL AUTHENTICATED)
+       ========================================================================= -->
+  <div id="adminApp" class="admin-app-layout" style="display: none;">
+
+    <!-- SIDEBAR NAVIGATION -->
+    <aside class="admin-sidebar">
+      <div class="sidebar-brand">
+        <img src="assets/icons/toyota_badge_icon.svg" alt="Toyota Logo" class="sidebar-logo-badge" />
+        <div class="brand-title-group">
+          <b>TUNAS TOYOTA</b>
+          <span>Control Center &bull; Bandung</span>
+        </div>
+      </div>
+
+      <ul class="sidebar-nav">
+        <li class="nav-label">Data Pengunjung</li>
+        <li>
+          <button class="nav-btn active" data-tab="tabLeads">
+            <div class="nav-btn-inner">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                <circle cx="8.5" cy="7" r="4"></circle>
+                <line x1="20" y1="8" x2="20" y2="14"></line>
+                <line x1="23" y1="11" x2="17" y2="11"></line>
+              </svg>
+              <span>Hasil Kuesioner</span>
+            </div>
+            <span class="nav-badge" id="badgeLeadsCount">0</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-btn" data-tab="tabTestDrive">
+            <div class="nav-btn-inner">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <circle cx="12" cy="12" r="10"></circle>
+                <circle cx="12" cy="12" r="3"></circle>
+                <line x1="12" y1="2" x2="12" y2="9"></line>
+                <line x1="12" y1="15" x2="12" y2="22"></line>
+              </svg>
+              <span>Test Drive & Trade-In</span>
+            </div>
+          </button>
+        </li>
+
+        <li class="nav-label">Katalog & Showroom</li>
+        <li>
+          <button class="nav-btn" data-tab="tabCars">
+            <div class="nav-btn-inner">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <rect x="2" y="5" width="20" height="14" rx="2"></rect>
+                <line x1="2" y1="10" x2="22" y2="10"></line>
+              </svg>
+              <span>Ubah Data & Harga Mobil</span>
+            </div>
+            <span class="nav-badge" id="badgeCarsCount">26</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-btn" data-tab="tabPromo">
+            <div class="nav-btn-inner">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <polyline points="20 12 20 22 4 22 4 12"></polyline>
+                <rect x="2" y="7" width="20" height="5"></rect>
+                <line x1="12" y1="22" x2="12" y2="7"></line>
+              </svg>
+              <span>Kelola Promo Showroom</span>
+            </div>
+          </button>
+        </li>
+        <li>
+          <button class="nav-btn" data-tab="tabPosters">
+            <div class="nav-btn-inner">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                <polyline points="21 15 16 10 5 21"></polyline>
+              </svg>
+              <span>Poster Slider Hero</span>
+            </div>
+            <span class="nav-badge" id="badgePostersCount" style="background:#E2E8F0; color:#334155;">26</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-btn" data-tab="tabTestimonials">
+            <div class="nav-btn-inner">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+              </svg>
+              <span>Galeri Testimoni</span>
+            </div>
+            <span class="nav-badge" id="badgeTestimonialsCount" style="background:#E2E8F0; color:#334155;">15</span>
+          </button>
+        </li>
+
+        <li class="nav-label">Pengaturan & Keamanan</li>
+        <li>
+          <button class="nav-btn" data-tab="tabSales">
+            <div class="nav-btn-inner">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                <circle cx="12" cy="7" r="4"></circle>
+              </svg>
+              <span>Profil & Kontak Sales</span>
+            </div>
+          </button>
+        </li>
+        <li>
+          <button class="nav-btn" data-tab="tabSecurity">
+            <div class="nav-btn-inner">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+              </svg>
+              <span>Keamanan & Password</span>
+            </div>
+          </button>
+        </li>
+      </ul>
+
+      <div class="sidebar-footer">
+        <a href="index.html" class="btn-back-web" target="_blank">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+          <span>Lihat Website Showroom</span>
+        </a>
+        <button type="button" class="btn-sidebar-logout" id="btnSidebarLogout">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+            <polyline points="16 17 21 12 16 7"></polyline>
+            <line x1="21" y1="12" x2="9" y2="12"></line>
+          </svg>
+          <span>Keluar / Logout</span>
+        </button>
+        <div style="font-size: 0.7rem; text-align: center; color: #64748B;">
+          Tunas Toyota Kiara Condong &bull; Admin v2.6
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN DASHBOARD CONTENT -->
+    <main class="admin-main">
+      <div class="top-bar">
+        <div class="top-bar-title">
+          <div class="top-breadcrumb">
+            <span>Toyota Kiara Condong</span>
+            <span class="bc-sep">/</span>
+            <span class="bc-active">Control Center</span>
+            <span class="sys-badge-online">🟢 Terenkripsi & Online</span>
+          </div>
+          <h1 id="pageTitle">Hasil Kuesioner Pengunjung</h1>
+          <p id="pageSubtitle">Rekap data calon pembeli mobil Toyota yang mengisi kuesioner dari landing page.</p>
+        </div>
+
+        <div class="top-bar-actions">
+          <a href="index.html" target="_blank" class="btn-top-preview" title="Buka website showroom di tab baru">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="2" y1="12" x2="22" y2="12"></line>
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+            </svg>
+            <span>Buka Showroom</span>
+          </a>
+
+          <div class="live-time-badge" id="liveTimeBadge">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+            <span id="liveTimeText">Memuat waktu...</span>
+          </div>
+
+          <div class="user-pill">
+            <div class="user-avatar" id="topAvatar">D</div>
+            <div>
+              <div style="font-weight: 800; font-size: 0.85rem;" id="topSalesName">Pak Dery</div>
+              <div style="font-size: 0.725rem; color: var(--text-muted);" id="topSalesRole">Senior Sales Executive</div>
+            </div>
+          </div>
+
+          <button type="button" class="btn-top-logout" id="btnTopLogout" title="Keluar dari sesi admin">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+              <polyline points="16 17 21 12 16 7"></polyline>
+              <line x1="21" y1="12" x2="9" y2="12"></line>
+            </svg>
+            <span>Logout</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- METRICS OVERVIEW -->
+      <div class="metrics-grid">
+        <div class="metric-card red">
+          <div class="metric-header">
+            <span class="metric-label">Total Leads Kuesioner</span>
+            <div class="metric-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="8.5" cy="7" r="4"></circle><line x1="20" y1="8" x2="20" y2="14"></line></svg>
+            </div>
+          </div>
+          <div class="metric-value" id="metricTotalLeads">0</div>
+          <div class="metric-sub">
+            <strong style="color: #10B981;" id="metricHotLeads">0</strong> Rencana Beli Bulan Ini (Hot Leads)
+          </div>
+        </div>
+
+        <div class="metric-card green">
+          <div class="metric-header">
+            <span class="metric-label">Kontak WhatsApp Sales</span>
+            <div class="metric-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+            </div>
+          </div>
+          <div class="metric-value" style="font-size: 1.35rem; margin-top: 0.35rem;" id="metricPhoneDisplay">+62 822-1120-6439</div>
+          <div class="metric-sub" id="metricSalesSub">Senior Sales: Pak Dery (Online)</div>
+        </div>
+
+        <div class="metric-card blue">
+          <div class="metric-header">
+            <span class="metric-label">Unit Showroom Terdaftar</span>
+            <div class="metric-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="5" width="20" height="14" rx="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg>
+            </div>
+          </div>
+          <div class="metric-value" id="metricTotalCars">26</div>
+          <div class="metric-sub">Pricelist Resmi OTR Bandung 2026</div>
+        </div>
+
+        <div class="metric-card orange">
+          <div class="metric-header">
+            <span class="metric-label">Unit Paling Diminati</span>
+            <div class="metric-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+            </div>
+          </div>
+          <div class="metric-value" style="font-size: 1.25rem; margin-top: 0.35rem;" id="metricTopCar">Zenix Hybrid</div>
+          <div class="metric-sub">Berdasarkan isian kuesioner web</div>
+        </div>
+      </div>
+
+      <!-- TAB 1: DATA LEADS KUESIONER -->
+      <section class="tab-pane active" id="tabLeads">
+        <div class="content-card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Data Calon Pembeli (Hasil Kuesioner)</div>
+              <div class="card-subtitle">Pengunjung yang mengisi formulir kuesioner penawaran eksklusif di landing page.</div>
+            </div>
+
+            <div class="card-controls">
+              <input type="text" id="leadSearchInput" class="search-input" placeholder="🔍 Cari nama / HP / unit..." />
+              <select id="leadFilterSelect" class="filter-select">
+                <option value="all">Semua Rencana Beli</option>
+                <option value="segera">Bulan Ini (Segera)</option>
+                <option value="kredit">Kredit DP Ringan</option>
+                <option value="tradein">Trade-In (Tukar Tambah)</option>
+              </select>
+              <button class="btn btn-outline" id="btnExportCsv" title="Ekspor data ke file Excel / CSV">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                <span>Export CSV</span>
+              </button>
+              <button class="btn btn-primary" id="btnOpenAddLeadModal">
+                <span>+ Input Lead Manual</span>
+              </button>
+              <button class="btn btn-outline" id="btnSeedSampleLeads" title="Isi sampel data demo">
+                <span>+ Sampel Data</span>
+              </button>
+              <button class="btn btn-danger-sm" id="btnClearAllLeads" title="Hapus semua riwayat leads">
+                <span>Hapus Semua</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width: 85px;">Waktu</th>
+                  <th style="min-width: 150px;">Customer & Domisili</th>
+                  <th style="width: 140px;">WhatsApp & Telepon</th>
+                  <th style="min-width: 150px;">Mobil & Rencana</th>
+                  <th style="min-width: 150px;">Pembayaran & Budget</th>
+                  <th style="width: 115px;">Status</th>
+                  <th style="width: 70px; text-align: center;">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="leadsTableBody">
+                <!-- Rendered by JavaScript -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: BOOKING TEST DRIVE -->
+      <section class="tab-pane" id="tabTestDrive">
+        <div class="content-card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Permohonan Booking Test Drive & Appraisal</div>
+              <div class="card-subtitle">Jadwal permintaan test drive ke rumah / kantor customer Tunas Toyota Bandung.</div>
+            </div>
+          </div>
+
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th>Tanggal Pengajuan</th>
+                  <th>Nama Customer</th>
+                  <th>Kontak WhatsApp</th>
+                  <th>Unit Mobil Dicoba</th>
+                  <th>Lokasi Test Drive</th>
+                  <th>Tanggal & Jam Rencana</th>
+                  <th>Aksi Follow-Up</th>
+                </tr>
+              </thead>
+              <tbody id="testDriveTableBody">
+                <!-- Rendered by JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: UBAH DATA & HARGA MOBIL -->
+      <section class="tab-pane" id="tabCars">
+        <div class="content-card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Kelola Harga OTR & Spesifikasi Mobil</div>
+              <div class="card-subtitle">Klik tombol edit pada mobil untuk mengubah harga OTR Bandung, cicilan, dan spesifikasi secara instan.</div>
+            </div>
+
+            <div class="card-controls">
+              <input type="text" id="carSearchInput" class="search-input" placeholder="🔍 Cari mobil Toyota..." />
+              <select id="carCategoryFilter" class="filter-select">
+                <option value="all">Semua Kategori</option>
+                <option value="Hybrid EV">Hybrid EV</option>
+                <option value="SUV">SUV</option>
+                <option value="MPV">MPV</option>
+                <option value="Sedan & Hatchback">Sedan & Hatchback</option>
+                <option value="GR Sport & Performance">GR Sport & Performance</option>
+                <option value="Komersial & Niaga">Komersial & Niaga</option>
+              </select>
+              <button class="btn btn-outline" id="btnResetAllCars" title="Kembalikan semua mobil ke harga pabrikan asli">
+                <span>🔄 Reset Default Pabrik</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th>Gambar</th>
+                  <th>Model Kendaraan</th>
+                  <th>Kategori</th>
+                  <th>Harga OTR Bandung</th>
+                  <th>Estimasi DP</th>
+                  <th>Cicilan / Bulan</th>
+                  <th>Badge Promo</th>
+                  <th>Aksi Edit</th>
+                </tr>
+              </thead>
+              <tbody id="carsTableBody">
+                <!-- Rendered by JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: KELOLA PROMO SHOWROOM -->
+      <section class="tab-pane" id="tabPromo">
+        <div class="content-card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Program Promo & Paket Diskon Showroom</div>
+              <div class="card-subtitle">Promo yang ditambahkan di sini akan langsung tampil pada kartu promo di halaman utama pengunjung.</div>
+            </div>
+
+            <div class="card-controls">
+              <button class="btn btn-primary" id="btnAddNewPromo">
+                <span>+ Tambah Paket Promo Baru</span>
+              </button>
+              <button class="btn btn-outline" id="btnResetPromos">
+                <span>🔄 Reset Promo Bawaan</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th>Badge Promo</th>
+                  <th>Judul Promo</th>
+                  <th>Highlight DP / Bunga</th>
+                  <th>Deskripsi & Perks</th>
+                  <th>Masa Berlaku</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="promosTableBody">
+                <!-- Rendered by JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 5: POSTER HERO SLIDER -->
+      <section class="tab-pane" id="tabPosters">
+        <div class="content-card">
+          <div class="card-header" style="flex-wrap: wrap; gap: 1rem;">
+            <div>
+              <div class="card-title">Poster Banner Hero Slider & Brosur</div>
+              <div class="card-subtitle">Kelola gambar poster mobil Toyota di slider utama beranda website. Anda dapat menambah poster baru, mengubah, atau menghapus poster.</div>
+            </div>
+            <div style="display: flex; gap: 0.65rem; align-items: center; flex-wrap: wrap;">
+              <button class="btn btn-outline" id="btnResetPosters" style="font-size: 0.85rem; padding: 0.55rem 1rem;">
+                <span>🔄 Reset ke Bawaan (26 Poster)</span>
+              </button>
+              <button class="btn btn-primary" id="btnOpenAddPoster" style="font-size: 0.85rem; padding: 0.55rem 1.15rem; display: inline-flex; align-items: center; gap: 0.4rem;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                <span>Tambah Banner Poster</span>
+              </button>
+            </div>
+          </div>
+
+          <div style="display: flex; justify-content: space-between; align-items: center; background: #F8FAFC; border: 1px solid var(--border-color); border-radius: 10px; padding: 0.85rem 1.25rem; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 0.5rem;">
+            <div style="font-size: 0.875rem; color: #475569;">
+              Menampilkan <strong id="postersCountLabel" style="color: #0F172A; font-size: 1rem;">26</strong> poster banner aktif di slider beranda.
+            </div>
+            <div style="font-size: 0.8rem; color: #64748B;">
+              💡 <em>Perubahan akan otomatis tersimpan dan langsung tampil di halaman depan website.</em>
+            </div>
+          </div>
+
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width: 50px;">No</th>
+                  <th style="width: 140px;">Preview Poster</th>
+                  <th>Nama Unit Mobil</th>
+                  <th>Kategori</th>
+                  <th>File / Link Poster</th>
+                  <th>File Brosur PDF</th>
+                  <th style="width: 140px; text-align: center;">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="postersTableBody">
+                <!-- Rendered by JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB: GALERI TESTIMONI SERAH TERIMA UNIT -->
+      <section class="tab-pane" id="tabTestimonials">
+        <div class="content-card">
+          <div class="card-header" style="flex-wrap: wrap; gap: 1rem;">
+            <div>
+              <div class="card-title">Galeri Dokumentasi & Testimoni Pelanggan</div>
+              <div class="card-subtitle">Kelola foto-foto serah terima mobil pelanggan yang tampil di slider beranda website. Anda dapat menambah atau menghapus foto kapan saja.</div>
+            </div>
+            <div style="display: flex; gap: 0.65rem; align-items: center; flex-wrap: wrap;">
+              <button class="btn btn-outline" id="btnResetTestimonials" style="font-size: 0.85rem; padding: 0.55rem 1rem;">
+                <span>🔄 Reset ke Bawaan (15 Foto)</span>
+              </button>
+              <button class="btn btn-primary" id="btnOpenAddTestimonial" style="font-size: 0.85rem; padding: 0.55rem 1.15rem; display: inline-flex; align-items: center; gap: 0.4rem;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                <span>Tambah Foto Testimoni</span>
+              </button>
+            </div>
+          </div>
+
+          <div style="display: flex; justify-content: space-between; align-items: center; background: #F8FAFC; border: 1px solid var(--border-color); border-radius: 10px; padding: 0.85rem 1.25rem; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 0.5rem;">
+            <div style="font-size: 0.875rem; color: #475569;">
+              Menampilkan <strong id="testimonialCountLabel" style="color: #0F172A; font-size: 1rem;">15</strong> foto dokumentasi serah terima aktif.
+            </div>
+            <div style="font-size: 0.8rem; color: #64748B;">
+              📸 Klik tombol <strong>Hapus</strong> pada kartu foto untuk menghilangkannya dari beranda website.
+            </div>
+          </div>
+
+          <!-- Grid of Testimonial Cards -->
+          <div id="testimonialCardsGrid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.35rem;">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+      </section>
+      <section class="tab-pane" id="tabSales">
+        <div class="content-card" style="max-width: 820px;">
+          <div class="card-title" style="margin-bottom: 0.5rem;">Kelola Informasi Diri & Profil Sales Executive</div>
+          <p class="card-subtitle" style="margin-bottom: 1.5rem;">Perubahan nama, nomor WhatsApp, nomor telepon, dan motto di sini akan otomatis mengubah seluruh tombol kontak di halaman utama pelanggan.</p>
+          
+          <form id="salesProfileForm" style="display: flex; flex-direction: column; gap: 1.25rem;">
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label>Nama Lengkap Sales Executive *</label>
+                <input type="text" id="salesNameInput" class="form-control" value="Dery Nursandi" required>
+              </div>
+              <div class="form-group">
+                <label>Jabatan Resmi *</label>
+                <input type="text" id="salesRoleInput" class="form-control" value="Senior Sales Executive • Tunas Toyota Kiara Condong" required>
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label>Nomor WhatsApp (Format: +62 822-1120-6439) *</label>
+                <input type="text" id="salesPhoneInput" class="form-control" value="+62 822-1120-6439" required>
+              </div>
+              <div class="form-group">
+                <label>Nomor WhatsApp Link (Format: 6282211206439) *</label>
+                <input type="text" id="salesWaLinkInput" class="form-control" value="6282211206439" required>
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label>Email Resmi Sales *</label>
+                <input type="email" id="salesEmailInput" class="form-control" value="derynursandi2@gmail.com" required>
+              </div>
+              <div class="form-group">
+                <label>Instagram Sales Resmi</label>
+                <input type="text" id="salesInstagramInput" class="form-control" value="https://www.instagram.com/dery_toyotajabar?dmpr=aTUycjZkcThnNzlt">
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label>TikTok Sales Resmi</label>
+                <input type="text" id="salesTiktokInput" class="form-control" value="https://www.tiktok.com/@dery_toyotajabar?_r=1&_t=ZS-9BjB3DBXIxk">
+              </div>
+              <div class="form-group">
+                <label>Facebook Sales Resmi</label>
+                <input type="text" id="salesFacebookInput" class="form-control" value="https://www.facebook.com/share/1Mb6jDzSnb/">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Pengalaman & Jam Terbang</label>
+              <input type="text" id="salesSpecialtyInput" class="form-control" value="⭐ 10+ Thn Pengalaman • 1.500+ Unit Terkirim" required>
+            </div>
+
+            <div class="form-group">
+              <label>Motto / Komitmen Sales</label>
+              <textarea id="salesQuoteInput" class="form-control" rows="3" required style="resize: vertical;">Komitmen saya adalah memberikan transparansi harga terbaik, promo diskon maksimal, dan pelayanan ramah tuntas sampai mobil impian terparkir di garasi rumah Anda.</textarea>
+            </div>
+
+            <div class="form-group">
+              <label>URL / File Foto Profil Sales</label>
+              <input type="text" id="salesImageInput" class="form-control" value="assets/images/dery_profile.jpg">
+            </div>
+
+            <div style="display: flex; gap: 0.75rem; margin-top: 0.5rem; flex-wrap: wrap;">
+              <button type="submit" class="btn btn-primary" style="padding: 0.75rem 1.75rem; font-size: 0.9rem;">
+                <span>💾 Simpan Perubahan Profil Sales</span>
+              </button>
+              <button type="button" class="btn btn-outline" id="btnResetSalesDefault">
+                <span>🔄 Reset ke Bawaan</span>
+              </button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- TAB 7: KEAMANAN & PASSWORD ADMIN -->
+      <section class="tab-pane" id="tabSecurity">
+        <div class="content-card" style="max-width: 680px;">
+          <div class="card-title">🔐 Pengaturan Keamanan & Password Admin</div>
+          <div class="card-subtitle">Perbarui kredensial akun untuk melindungi akses data kuesioner customer dan pengaturan showroom dealer.</div>
+
+          <form id="adminPasswordForm" style="display: flex; flex-direction: column; gap: 1.25rem; margin-top: 1.25rem;">
+            <div class="form-group">
+              <label>Password Saat Ini *</label>
+              <input type="password" id="secCurrentPass" class="form-control" placeholder="Masukkan password saat ini" required />
+            </div>
+
+            <div class="form-group">
+              <label>Username Baru *</label>
+              <input type="text" id="secNewUsername" class="form-control" placeholder="Contoh: admin atau dery_sales" required />
+            </div>
+
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label>Password Baru *</label>
+                <input type="password" id="secNewPass" class="form-control" placeholder="Minimal 4 karakter" required />
+              </div>
+              <div class="form-group">
+                <label>Konfirmasi Password Baru *</label>
+                <input type="password" id="secConfirmPass" class="form-control" placeholder="Ulangi password baru" required />
+              </div>
+            </div>
+
+            <div style="background: #F8FAFC; border: 1px solid var(--border-color); border-radius: var(--radius-sm); padding: 1rem; display: flex; align-items: flex-start; gap: 0.75rem;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3B82F6" stroke-width="2.2" style="flex-shrink: 0; margin-top: 2px;">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" y1="16" x2="12" y2="12"></line>
+                <line x1="12" y1="8" x2="12.01" y2="8"></line>
+              </svg>
+              <div style="font-size: 0.8rem; color: #475569; line-height: 1.5;">
+                Setelah password diubah, Anda akan tetap login dalam sesi ini. Catat kredensial baru Anda dengan aman agar tidak lupa.
+              </div>
+            </div>
+
+            <div style="display: flex; gap: 0.75rem; margin-top: 0.5rem; flex-wrap: wrap;">
+              <button type="submit" class="btn btn-primary" style="padding: 0.75rem 1.5rem;">
+                <span>💾 Simpan Kredensial Baru</span>
+              </button>
+              <button type="button" class="btn btn-outline" id="btnResetCredsDefault">
+                <span>🔄 Reset ke Pengaturan Awal</span>
+              </button>
+            </div>
+          </form>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- MODAL: DETAIL KUESIONER CUSTOMER -->
+  <div class="modal-overlay" id="leadDetailModal">
+    <div class="modal-box">
+      <div class="modal-header-bar">
+        <h3 class="modal-title">📋 Rincian Lengkap Kuesioner Customer</h3>
+        <button class="modal-close-icon" id="closeLeadDetailBtn">✕</button>
+      </div>
+
+      <div id="leadDetailContent" style="display: flex; flex-direction: column; gap: 1rem; font-size: 0.9rem;">
+        <!-- Filled by JS -->
+      </div>
+
+      <div style="display: flex; justify-content: flex-end; gap: 0.75rem; margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--border-color);">
+        <button type="button" class="btn btn-outline" id="btnCloseLeadDetailModal">Tutup</button>
+        <a id="btnLeadDetailWa" href="#" target="_blank" class="btn btn-wa-sm" style="padding: 0.6rem 1.15rem; font-size: 0.85rem;">
+          <span>💬 Chat WhatsApp Customer</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: EDIT MOBIL & HARGA -->
+  <div class="modal-overlay" id="editCarModal">
+    <div class="modal-box">
+      <div class="modal-header-bar">
+        <h3 class="modal-title">🚗 Edit Data & Harga Mobil</h3>
+        <button class="modal-close-icon" id="closeEditCarBtn">✕</button>
+      </div>
+
+      <form id="editCarForm">
+        <input type="hidden" id="editCarId">
+
+        <div class="form-group">
+          <label>Nama Model Kendaraan *</label>
+          <input type="text" id="editCarName" class="form-control" required>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label>Kategori</label>
+            <select id="editCarCategory" class="form-control">
+              <option value="Hybrid EV">Hybrid EV</option>
+              <option value="SUV">SUV</option>
+              <option value="MPV">MPV</option>
+              <option value="Sedan & Hatchback">Sedan & Hatchback</option>
+              <option value="GR Sport & Performance">GR Sport & Performance</option>
+              <option value="Komersial & Niaga">Komersial & Niaga</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Badge Promo (Contoh: BEST SELLER)</label>
+            <input type="text" id="editCarBadge" class="form-control" placeholder="Kosongkan jika tidak ada">
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label>Harga OTR Bandung (Angka Murni) *</label>
+            <input type="number" id="editCarPriceOtr" class="form-control" required>
+          </div>
+          <div class="form-group">
+            <label>Teks Tampilan Harga OTR *</label>
+            <input type="text" id="editCarPriceFormatted" class="form-control" placeholder="Contoh: Rp 450.000.000" required>
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label>Teks Estimasi DP</label>
+            <input type="text" id="editCarDpFormatted" class="form-control" placeholder="Contoh: Rp 45 Juta">
+          </div>
+          <div class="form-group">
+            <label>Teks Estimasi Cicilan / Bulan</label>
+            <input type="text" id="editCarAngsuran" class="form-control" placeholder="Contoh: Rp 8.2 Jt/bln">
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label>Spesifikasi Mesin</label>
+            <input type="text" id="editCarEngine" class="form-control">
+          </div>
+          <div class="form-group">
+            <label>Transmisi</label>
+            <input type="text" id="editCarTransmission" class="form-control">
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label>Kapasitas Kursi</label>
+            <input type="text" id="editCarSeating" class="form-control">
+          </div>
+          <div class="form-group">
+            <label>Tenaga Maksimal</label>
+            <input type="text" id="editCarPower" class="form-control">
+          </div>
+        </div>
+
+        <div style="display: flex; justify-content: flex-end; gap: 0.75rem; margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--border-color);">
+          <button type="button" class="btn btn-outline" id="cancelEditCarBtn">Batal</button>
+          <button type="submit" class="btn btn-primary">Simpan Perubahan Mobil</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: ADD / EDIT PROMO -->
+  <div class="modal-overlay" id="promoModal">
+    <div class="modal-box">
+      <div class="modal-header-bar">
+        <h3 class="modal-title" id="promoModalTitle">🎁 Tambah / Edit Promo</h3>
+        <button class="modal-close-icon" id="closePromoBtn">✕</button>
+      </div>
+
+      <form id="promoForm">
+        <input type="hidden" id="promoId">
+
+        <div class="form-group">
+          <label>Judul Paket Promo *</label>
+          <input type="text" id="promoTitleInput" class="form-control" placeholder="Contoh: Paket DP Super Ringan 10%" required>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label>Badge Promo</label>
+            <input type="text" id="promoBadgeInput" class="form-control" placeholder="Contoh: POPULER DI BANDUNG" required>
+          </div>
+          <div class="form-group">
+            <label>Masa Berlaku / Expiry</label>
+            <input type="text" id="promoExpiryInput" class="form-control" placeholder="Contoh: Berlaku Bulan Ini" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Subtitle / Nilai Promo</label>
+          <input type="text" id="promoSubtitleInput" class="form-control" placeholder="Contoh: Mulai DP 13 Jt-an • OTR Bandung" required>
+        </div>
+
+        <div class="form-group">
+          <label>Deskripsi Ringkas</label>
+          <textarea id="promoDescInput" class="form-control" rows="2" required></textarea>
+        </div>
+
+        <div class="form-group">
+          <label>Poin Keunggulan / Perks (Pisahkan dengan tanda koma atau enter)</label>
+          <textarea id="promoPerksInput" class="form-control" rows="3" placeholder="Contoh: Free Asuransi All Risk, Bonus Kaca Film, Gratis Servis 3 Thn"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label>Template Pesan WhatsApp Saat Customer Klik</label>
+          <input type="text" id="promoWaTextInput" class="form-control" placeholder="Contoh: Halo Pak Dery, saya ingin info promo DP ringan ini.">
+        </div>
+
+        <div style="display: flex; justify-content: flex-end; gap: 0.75rem; margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--border-color);">
+          <button type="button" class="btn btn-outline" id="cancelPromoBtn">Batal</button>
+          <button type="submit" class="btn btn-primary">Simpan Promo</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: TAMBAH / EDIT POSTER HERO -->
+  <div class="modal-overlay" id="editPosterModal">
+    <div class="modal-box" style="max-width: 580px;">
+      <div class="modal-header-bar">
+        <h3 class="modal-title" id="posterModalTitle">🖼️ Tambah Slide Poster Banner Hero</h3>
+        <button class="modal-close-icon" id="closePosterBtn">✕</button>
+      </div>
+
+      <form id="editPosterForm">
+        <input type="hidden" id="posterIndex">
+
+        <div class="form-group">
+          <label>Nama Unit Mobil *</label>
+          <input type="text" id="posterNameInput" class="form-control" placeholder="Contoh: All New Kijang Innova Zenix HEV" required>
+        </div>
+
+        <div class="form-group">
+          <label>Kategori Unit *</label>
+          <input type="text" id="posterCategoryInput" class="form-control" placeholder="Contoh: Hybrid EV / SUV / MPV / Gazoo Racing" required>
+        </div>
+
+        <div class="form-group">
+          <label>Pilih Gambar Poster *</label>
+          <div style="margin-bottom: 0.5rem;">
+            <input type="file" id="posterFileInput" class="form-control" accept="image/*" style="font-size: 0.85rem; padding: 0.4rem 0.65rem;">
+          </div>
+          <div style="font-size: 0.8rem; color: #64748B; margin-bottom: 0.4rem;">Atau masukkan path / URL gambar langsung:</div>
+          <input type="text" id="posterImgInput" class="form-control" placeholder="Contoh: brosur/posters/zenix-hv.jpg atau https://..." required>
+        </div>
+
+        <!-- Live Image Preview Box -->
+        <div style="margin-bottom: 1.25rem;">
+          <label style="font-size: 0.825rem; font-weight: 600; color: #475569; display: block; margin-bottom: 0.35rem;">Pratinjau Banner Poster:</label>
+          <div style="width: 100%; height: 160px; background: #0F172A; border-radius: 8px; overflow: hidden; display: flex; align-items: center; justify-content: center; border: 1px solid var(--border-color);">
+            <img id="posterPreviewImg" src="brosur/posters/zenix-hv.jpg" alt="Preview Poster" style="width: 100%; height: 100%; object-fit: contain;" onerror="this.src='brosur/posters/zenix-hv.jpg'">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Link File Brosur PDF (Opsional)</label>
+          <input type="text" id="posterPdfInput" class="form-control" placeholder="Contoh: brosur/zenix-hv.pdf atau kosongkan jika tidak ada">
+        </div>
+
+        <div style="display: flex; justify-content: flex-end; gap: 0.75rem; margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--border-color);">
+          <button type="button" class="btn btn-outline" id="cancelPosterBtn">Batal</button>
+          <button type="submit" class="btn btn-primary" id="btnSavePoster">Simpan Poster</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: INPUT LEAD MANUAL -->
+  <div class="modal-overlay" id="addLeadModal">
+    <div class="modal-box">
+      <div class="modal-header-bar">
+        <h3 class="modal-title">Input Lead Customer Baru</h3>
+        <button class="modal-close-icon" id="closeAddLeadBtn">✕</button>
+      </div>
+
+      <form id="manualLeadForm">
+        <div class="form-group">
+          <label>Nama Customer *</label>
+          <input type="text" id="mLeadName" class="form-control" placeholder="Contoh: Bpk. Ridwan" required>
+        </div>
+
+        <div class="form-group">
+          <label>Nomor WhatsApp *</label>
+          <input type="tel" id="mLeadPhone" class="form-control" placeholder="Contoh: 0812-3456-7890" required>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label>Kota / Domisili</label>
+            <select id="mLeadCity" class="form-control">
+              <option value="Kota Bandung">Kota Bandung</option>
+              <option value="Kab. Bandung">Kab. Bandung</option>
+              <option value="Kab. Bandung Barat">Kab. Bandung Barat</option>
+              <option value="Kota Cimahi">Kota Cimahi</option>
+              <option value="Sumedang / Garut">Sumedang / Garut</option>
+              <option value="Lainnya">Lainnya</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Unit Diminati</label>
+            <select id="mLeadCar" class="form-control">
+              <!-- Populated by JS -->
+            </select>
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label>Rencana Pembelian</label>
+            <select id="mLeadPlan" class="form-control">
+              <option value="Bulan Ini (Segera)">Bulan Ini (Segera)</option>
+              <option value="1 - 3 Bulan ke depan">1 - 3 Bulan ke depan</option>
+              <option value="Sekadar Cek Harga">Sekadar Cek Harga</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Metode Pembayaran</label>
+            <select id="mLeadPayment" class="form-control">
+              <option value="Kredit (DP Ringan)">Kredit (DP Ringan)</option>
+              <option value="Kredit (Bunga 0%)">Kredit (Bunga 0%)</option>
+              <option value="Cash / Tunai">Cash / Tunai</option>
+              <option value="Tukar Tambah (Trade-In)">Tukar Tambah</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Budget DP / Catatan Kebutuhan</label>
+          <input type="text" id="mLeadBudget" class="form-control" placeholder="Contoh: DP 50 jt, butuh warna hitam">
+        </div>
+
+        <div style="display: flex; justify-content: flex-end; gap: 0.75rem; margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--border-color);">
+          <button type="button" class="btn btn-outline" id="cancelAddLeadBtn">Batal</button>
+          <button type="submit" class="btn btn-primary">Simpan ke Leads</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: TAMBAH / EDIT FOTO TESTIMONI -->
+  <div class="modal-overlay" id="testimonialModal">
+    <div class="modal-box" style="max-width: 580px;">
+      <div class="modal-header-bar">
+        <h3 class="modal-title" id="testimonialModalTitle">Tambah Foto Testimoni</h3>
+        <button class="modal-close-icon" id="closeTestimonialBtn">✕</button>
+      </div>
+
+      <form id="testimonialForm">
+        <input type="hidden" id="testimonialId">
+
+        <div class="form-group">
+          <label>Judul Dokumentasi *</label>
+          <input type="text" id="testiTitleInput" class="form-control" placeholder="Contoh: Serah Terima Mobil Baru" required value="Serah Terima Mobil Baru">
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label>Subjudul / Lokasi Customer *</label>
+            <input type="text" id="testiSubInput" class="form-control" placeholder="Contoh: Tunas Toyota Bandung" required value="Tunas Toyota Bandung">
+          </div>
+          <div class="form-group">
+            <label>Label Status Badge</label>
+            <input type="text" id="testiBadgeInput" class="form-control" placeholder="Contoh: Unit Terkirim" value="Unit Terkirim">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Pilih File Foto dari Perangkat (HP / Laptop)</label>
+          <input type="file" id="testiFileInput" accept="image/*" class="form-control" style="padding: 0.45rem;">
+          <div style="font-size: 0.75rem; color: #64748B; margin-top: 0.25rem;">
+            Format JPG, PNG, atau WEBP. Foto otomatis dioptimalkan agar website tetap cepat dibuka.
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Atau Gunakan Path / URL Gambar</label>
+          <input type="text" id="testiImgInput" class="form-control" placeholder="Contoh: testimoni/delivery-01.jpg atau https://..." required>
+        </div>
+
+        <!-- Live Preview -->
+        <div class="form-group">
+          <label>Preview Foto</label>
+          <div style="width: 100%; height: 220px; background: #F1F5F9; border: 2px dashed #CBD5E1; border-radius: 10px; display: flex; align-items: center; justify-content: center; overflow: hidden; position: relative;">
+            <img id="testiPreviewImg" src="" alt="Preview Testimoni" style="display: none; width: 100%; height: 100%; object-fit: contain;">
+            <span id="testiPreviewPlaceholder" style="color: #94A3B8; font-size: 0.85rem; font-weight: 500;">Belum ada gambar yang dipilih</span>
+          </div>
+        </div>
+
+        <div style="display: flex; justify-content: flex-end; gap: 0.75rem; margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--border-color);">
+          <button type="button" class="btn btn-outline" id="cancelTestimonialBtn">Batal</button>
+          <button type="submit" class="btn btn-primary" id="saveTestimonialBtn">Simpan Foto Testimoni</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION CONTAINER -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- SCRIPTS -->
+  <script src="js/data.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      // Toast Notification Helper
+      function showToast(message) {
+        const container = document.getElementById("toastContainer");
+        if (!container) return;
+        const toast = document.createElement("div");
+        toast.className = "toast";
+        toast.innerHTML = `<span>✓</span> <span>${message}</span>`;
+        container.appendChild(toast);
+        setTimeout(() => {
+          toast.style.opacity = "0";
+          toast.style.transform = "translateX(100%)";
+          toast.style.transition = "all 0.3s ease";
+          setTimeout(() => toast.remove(), 300);
+        }, 3200);
+      }
+
+      /* =========================================================================
+         0. ADMIN AUTHENTICATION & LOGIN GATE CONTROLLER
+         ========================================================================= */
+      const DEFAULT_ADMIN_CREDS = {
+        user: "admin",
+        pass: "admin123"
+      };
+
+      function getAdminCreds() {
+        try {
+          const saved = localStorage.getItem("tunas_admin_creds");
+          if (saved) {
+            const parsed = JSON.parse(saved);
+            if (parsed && parsed.user && parsed.pass) return parsed;
+          }
+        } catch (e) {}
+        return DEFAULT_ADMIN_CREDS;
+      }
+
+      function saveAdminCreds(creds) {
+        localStorage.setItem("tunas_admin_creds", JSON.stringify(creds));
+      }
+
+      function checkAuthSession() {
+        try {
+          const sess = sessionStorage.getItem("tunas_admin_session") || localStorage.getItem("tunas_admin_session");
+          if (sess) {
+            const parsed = JSON.parse(sess);
+            return parsed && parsed.loggedIn === true;
+          }
+        } catch (e) {}
+        return false;
+      }
+
+      function setAuthSession(username, rememberMe) {
+        const sessionData = JSON.stringify({
+          loggedIn: true,
+          user: username,
+          loginTime: new Date().toISOString()
+        });
+        if (rememberMe) {
+          localStorage.setItem("tunas_admin_session", sessionData);
+        } else {
+          sessionStorage.setItem("tunas_admin_session", sessionData);
+        }
+      }
+
+      function clearAuthSession() {
+        sessionStorage.removeItem("tunas_admin_session");
+        localStorage.removeItem("tunas_admin_session");
+      }
+
+      const loginScreen = document.getElementById("adminLoginScreen");
+      const adminApp = document.getElementById("adminApp");
+      const loginForm = document.getElementById("adminLoginForm");
+      const loginAlert = document.getElementById("loginAlertBox");
+      const loginAlertMsg = document.getElementById("loginAlertMsg");
+      const btnTogglePassword = document.getElementById("btnTogglePassword");
+      const passwordInput = document.getElementById("loginPassword");
+      const btnTopLogout = document.getElementById("btnTopLogout");
+      const btnSidebarLogout = document.getElementById("btnSidebarLogout");
+
+      function updateAuthUI() {
+        const isAuth = checkAuthSession();
+        if (isAuth) {
+          if (loginScreen) loginScreen.style.display = "none";
+          if (adminApp) adminApp.style.display = "flex";
+          // Render data
+          renderLeads();
+          renderTestDrives();
+          renderCars();
+          renderPromos();
+          renderPosters();
+          renderTestimonials();
+          renderSalesProfile();
+        } else {
+          if (loginScreen) loginScreen.style.display = "flex";
+          if (adminApp) adminApp.style.display = "none";
+        }
+      }
+
+      // Toggle Password Eye
+      if (btnTogglePassword && passwordInput) {
+        btnTogglePassword.addEventListener("click", () => {
+          if (passwordInput.type === "password") {
+            passwordInput.type = "text";
+            btnTogglePassword.innerHTML = `
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
+                <line x1="1" y1="1" x2="23" y2="23"></line>
+              </svg>
+            `;
+          } else {
+            passwordInput.type = "password";
+            btnTogglePassword.innerHTML = `
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+            `;
+          }
+        });
+      }
+
+      // Handle Login Form Submit
+      if (loginForm) {
+        loginForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const userVal = (document.getElementById("loginUsername")?.value || "").trim();
+          const passVal = document.getElementById("loginPassword")?.value || "";
+          const rememberVal = document.getElementById("loginRememberMe")?.checked ?? true;
+          const creds = getAdminCreds();
+
+          const isValid = (userVal.toLowerCase() === creds.user.toLowerCase() || userVal.toLowerCase() === "dery" || userVal.toLowerCase() === "derynursandi" || userVal.toLowerCase() === "dery nursandi") &&
+                          passVal === creds.pass;
+
+          if (isValid) {
+            setAuthSession(userVal, rememberVal);
+            if (loginAlert) loginAlert.style.display = "none";
+            updateAuthUI();
+            showToast("Login berhasil! Selamat datang di Control Center.");
+          } else {
+            if (loginAlert) {
+              loginAlert.style.display = "flex";
+              if (loginAlertMsg) loginAlertMsg.textContent = "ID Pengguna atau Kata Sandi salah! Silakan periksa kembali kredensial Anda.";
+            }
+            const card = document.querySelector(".login-card");
+            if (card) {
+              card.classList.remove("shake");
+              void card.offsetWidth;
+              card.classList.add("shake");
+            }
+          }
+        });
+      }
+
+      // Handle Logout
+      function doLogout() {
+        if (confirm("Apakah Anda yakin ingin keluar dari Dashboard Admin?")) {
+          clearAuthSession();
+          updateAuthUI();
+          showToast("Anda telah berhasil keluar dari sistem.");
+        }
+      }
+
+      if (btnTopLogout) btnTopLogout.addEventListener("click", doLogout);
+      if (btnSidebarLogout) btnSidebarLogout.addEventListener("click", doLogout);
+
+      // Handle Change Password Form
+      const passwordForm = document.getElementById("adminPasswordForm");
+      if (passwordForm) {
+        passwordForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const curPass = document.getElementById("secCurrentPass")?.value || "";
+          const newUser = (document.getElementById("secNewUsername")?.value || "").trim();
+          const newPass = document.getElementById("secNewPass")?.value || "";
+          const confirmPass = document.getElementById("secConfirmPass")?.value || "";
+          const creds = getAdminCreds();
+
+          if (curPass !== creds.pass) {
+            alert("Password saat ini salah! Harap masukkan password yang benar.");
+            return;
+          }
+
+          if (newPass.length < 4) {
+            alert("Password baru minimal 4 karakter.");
+            return;
+          }
+
+          if (newPass !== confirmPass) {
+            alert("Konfirmasi password baru tidak cocok.");
+            return;
+          }
+
+          saveAdminCreds({
+            user: newUser || creds.user,
+            pass: newPass,
+            updatedAt: new Date().toISOString()
+          });
+
+          // update current session
+          setAuthSession(newUser || creds.user, !!localStorage.getItem("tunas_admin_session"));
+
+          passwordForm.reset();
+          showToast("Kredensial login berhasil diperbarui!");
+        });
+
+        const btnResetCreds = document.getElementById("btnResetCredsDefault");
+        if (btnResetCreds) {
+          btnResetCreds.addEventListener("click", () => {
+            if (confirm("Reset akun admin kembali ke pengaturan awal?")) {
+              saveAdminCreds(DEFAULT_ADMIN_CREDS);
+              passwordForm.reset();
+              showToast("Kredensial direset ke pengaturan awal.");
+            }
+          });
+        }
+      }
+
+      // Live Clock
+      function updateClock() {
+        const now = new Date();
+        const text = now.toLocaleDateString("id-ID", {
+          weekday: "short",
+          day: "numeric",
+          month: "short",
+          year: "numeric"
+        }) + " • " + now.toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit", second: "2-digit" }) + " WIB";
+        const el = document.getElementById("liveTimeText");
+        if (el) el.textContent = text;
+      }
+      updateClock();
+      setInterval(updateClock, 1000);
+
+      // Tab Switching
+      const navBtns = document.querySelectorAll(".nav-btn");
+      const tabPanes = document.querySelectorAll(".tab-pane");
+      const pageTitle = document.getElementById("pageTitle");
+      const pageSubtitle = document.getElementById("pageSubtitle");
+
+      const tabMeta = {
+        tabLeads: {
+          title: "Hasil Kuesioner Pengunjung",
+          subtitle: "Rekap data calon pembeli mobil Toyota yang mengisi kuesioner dari landing page."
+        },
+        tabTestDrive: {
+          title: "Permohonan Booking Test Drive & Appraisal",
+          subtitle: "Jadwal dan kontak customer yang mengajukan uji coba mobil di dealer / rumah."
+        },
+        tabCars: {
+          title: "Kelola Harga OTR & Spesifikasi Mobil",
+          subtitle: "Ubah harga OTR, cicilan, dan spesifikasi yang langsung tampil di katalog dan simulator kredit pelanggan."
+        },
+        tabPromo: {
+          title: "Kelola Program Promo Showroom",
+          subtitle: "Ubah paket promo, diskon, cashback, atau tambahkan program baru yang tampil di website."
+        },
+        tabPosters: {
+          title: "Kelola Poster Banner Hero Slider",
+          subtitle: "Daftar poster resmi Toyota Astra yang berputar di slider bagian atas beranda website."
+        },
+        tabSales: {
+          title: "Profil Sales Executive & Kontak",
+          subtitle: "Pengaturan kontak aktif, nama, no HP, dan showroom resmi Tunas Toyota Kiara Condong."
+        },
+        tabSecurity: {
+          title: "Keamanan & Pengaturan Akun Admin",
+          subtitle: "Kelola kata sandi, username, dan hak akses kontrol dashboard Tunas Toyota."
+        }
+      };
+
+      navBtns.forEach(btn => {
+        btn.addEventListener("click", () => {
+          const target = btn.dataset.tab;
+          navBtns.forEach(b => b.classList.remove("active"));
+          tabPanes.forEach(p => p.classList.remove("active"));
+
+          btn.classList.add("active");
+          const targetPane = document.getElementById(target);
+          if (targetPane) targetPane.classList.add("active");
+
+          if (tabMeta[target]) {
+            if (pageTitle) pageTitle.textContent = tabMeta[target].title;
+            if (pageSubtitle) pageSubtitle.textContent = tabMeta[target].subtitle;
+          }
+        });
+      });
+
+      /* =========================================================================
+         1. LEADS & KUESIONER MANAGEMENT
+         ========================================================================= */
+      function getLeads() {
+        try {
+          return JSON.parse(localStorage.getItem("tunas_leads") || "[]");
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveLeads(leads) {
+        localStorage.setItem("tunas_leads", JSON.stringify(leads));
+        renderLeads();
+      }
+
+      // Initial Seeds if empty
+      if (getLeads().length === 0) {
+        const initialSeeds = [
+          {
+            id: "LEAD-TKC-801",
+            date: "16 Nov 2026, 14:20",
+            name: "Bpk. Rian Pratama",
+            phone: "081223344550",
+            city: "Kota Bandung",
+            car: "All New Kijang Innova Zenix HEV",
+            plan: "Bulan Ini (Segera)",
+            payment: "Kredit (DP Ringan)",
+            budget: "Rencana DP 75 jt, butuh unit siap kirim warna putih",
+            status: "Baru"
+          },
+          {
+            id: "LEAD-TKC-802",
+            date: "16 Nov 2026, 11:45",
+            name: "Ibu Maya Kartika",
+            phone: "081388992211",
+            city: "Kab. Bandung Barat",
+            car: "All New Avanza",
+            plan: "1 - 3 Bulan ke depan",
+            payment: "Kredit (Bunga 0%)",
+            budget: "Simulasi tenor 3 tahun, angsuran 4 jt-an",
+            status: "Follow-up"
+          },
+          {
+            id: "LEAD-TKC-803",
+            date: "15 Nov 2026, 18:10",
+            name: "Bpk. Hendra Gunawan",
+            phone: "085711223344",
+            city: "Kota Cimahi",
+            car: "New Fortuner 2.8 GR Sport",
+            plan: "Bulan Ini (Segera)",
+            payment: "Tukar Tambah (Trade-In)",
+            budget: "Tukar tambah Innova Reborn 2020 ke Fortuner baru",
+            status: "SPK / Deal"
+          },
+          {
+            id: "LEAD-TKC-804",
+            date: "14 Nov 2026, 16:30",
+            name: "Ibu Siska Amelia",
+            phone: "081909876543",
+            city: "Kota Bandung",
+            car: "All New Yaris Cross HEV",
+            plan: "Bulan Ini (Segera)",
+            payment: "Cash / Tunai",
+            budget: "Siap transfer lunas jika ada diskon cashback maksimal",
+            status: "Follow-up"
+          }
+        ];
+        saveLeads(initialSeeds);
+      }
+
+      function renderLeads() {
+        const leads = getLeads();
+        const tbody = document.getElementById("leadsTableBody");
+        const metricTotal = document.getElementById("metricTotalLeads");
+        const metricHot = document.getElementById("metricHotLeads");
+        const badgeCount = document.getElementById("badgeLeadsCount");
+        const searchVal = (document.getElementById("leadSearchInput")?.value || "").toLowerCase();
+        const filterVal = document.getElementById("leadFilterSelect")?.value || "all";
+
+        if (metricTotal) metricTotal.textContent = leads.length;
+        if (badgeCount) badgeCount.textContent = leads.length;
+
+        const hotCount = leads.filter(l => l.plan && l.plan.includes("Segera")).length;
+        if (metricHot) metricHot.textContent = hotCount;
+
+        const filtered = leads.filter(l => {
+          const matchSearch = (l.name || "").toLowerCase().includes(searchVal) ||
+            (l.phone || "").toLowerCase().includes(searchVal) ||
+            (l.car || "").toLowerCase().includes(searchVal) ||
+            (l.city || "").toLowerCase().includes(searchVal);
+
+          if (!matchSearch) return false;
+          if (filterVal === "segera") return l.plan && l.plan.includes("Segera");
+          if (filterVal === "kredit") return l.payment && l.payment.includes("Kredit");
+          if (filterVal === "tradein") return l.payment && l.payment.includes("Trade-In");
+          return true;
+        });
+
+        if (!tbody) return;
+
+        if (filtered.length === 0) {
+          tbody.innerHTML = `
+            <tr>
+              <td colspan="7" class="empty-state">
+                <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#CBD5E1" stroke-width="1.5" style="margin-bottom: 0.5rem;"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+                <div style="font-weight: 700;">Tidak ada data leads kuesioner yang cocok.</div>
+                <div style="font-size: 0.8rem; margin-top: 0.25rem;">Isian kuesioner dari pengunjung web akan otomatis masuk di tabel ini.</div>
+              </td>
+            </tr>
+          `;
+          return;
+        }
+
+        tbody.innerHTML = filtered.map(lead => {
+          const cleanPhone = (lead.phone || "").replace(/[^0-9]/g, "");
+          const waPhone = cleanPhone.startsWith("0") ? "62" + cleanPhone.slice(1) : cleanPhone;
+          const prof = getSalesProfile();
+          const sName = prof.name ? (prof.name.toLowerCase().includes("dery") ? prof.name : "Dery Nursandi") : "Dery Nursandi";
+          const waMsg = encodeURIComponent(
+            `Halo ${lead.name}, perkenalkan saya Pak ${sName} (Senior Sales Executive Tunas Toyota Kiara Condong Bandung).\n\n` +
+            `Saya telah menerima data kuesioner Anda untuk unit *${lead.car}*. ` +
+            `Boleh kami bantu simulasi OTR Bandung, info diskon terbaik, dan ketersediaan unitnya?`
+          );
+
+          const isHot = lead.plan && lead.plan.includes("Segera");
+          const planBadge = isHot ? `<span class="lead-badge segera">🔥 ${lead.plan}</span>` : `<span class="lead-badge">${lead.plan || '-'}</span>`;
+
+          let paymentBadge = `<span class="lead-badge">${lead.payment || '-'}</span>`;
+          if (lead.payment && lead.payment.includes("Kredit")) paymentBadge = `<span class="lead-badge kredit">💳 ${lead.payment}</span>`;
+          if (lead.payment && lead.payment.includes("Cash")) paymentBadge = `<span class="lead-badge cash">💵 Cash / Tunai</span>`;
+          if (lead.payment && lead.payment.includes("Trade-In")) paymentBadge = `<span class="lead-badge tradein">🔄 Trade-In</span>`;
+
+          const currentStatus = lead.status || "Baru";
+          let statusClass = "status-baru";
+          if (currentStatus === "Follow-up") statusClass = "status-followup";
+          if (currentStatus === "SPK / Deal") statusClass = "status-deal";
+          if (currentStatus === "Batal") statusClass = "status-batal";
+
+          // Initials for avatar
+          const words = (lead.name || "Customer").trim().split(" ");
+          const initials = (words[0][0] + (words[1] ? words[1][0] : "")).toUpperCase();
+
+          return `
+            <tr>
+              <td style="color: var(--text-muted); font-size: 0.785rem; white-space: nowrap;">
+                <div style="font-weight: 700; color: #1E293B;">${lead.date ? lead.date.split(',')[0] : "-"}</div>
+                <div style="font-size: 0.72rem; color: #64748B;">${lead.date && lead.date.split(',')[1] ? lead.date.split(',')[1].trim() : ""}</div>
+              </td>
+              <td>
+                <div style="display: flex; align-items: center; gap: 0.65rem;">
+                  <div class="customer-avatar-sm">${initials}</div>
+                  <div>
+                    <strong style="color: var(--toyota-dark); font-size: 0.875rem;">${lead.name || "-"}</strong>
+                    <div style="font-size: 0.75rem; color: #64748B; display: flex; align-items: center; gap: 3px; margin-top: 2px;">
+                      <span>📍</span> <span>${lead.city || "-"}</span>
+                    </div>
+                  </div>
+                </div>
+              </td>
+              <td>
+                <div style="font-weight: 700; font-size: 0.85rem; letter-spacing: 0.02em;">${lead.phone || "-"}</div>
+                <div style="margin-top: 5px; display: flex; gap: 5px;">
+                  <a href="https://wa.me/${waPhone}?text=${waMsg}" target="_blank" class="btn-wa-sm" title="Chat langsung via WhatsApp">
+                    <span>💬 Chat WA</span>
+                  </a>
+                  <a href="tel:${cleanPhone}" class="btn-action-icon" style="text-decoration:none;" title="Panggilan Telepon">
+                    <span>📞</span>
+                  </a>
+                </div>
+              </td>
+              <td>
+                <div style="font-weight: 800; color: var(--toyota-dark); font-size: 0.875rem;">${lead.car || "-"}</div>
+                <div style="margin-top: 4px;">${planBadge}</div>
+              </td>
+              <td>
+                <div>${paymentBadge}</div>
+                <div style="font-size: 0.76rem; color: #475569; margin-top: 4px; max-width: 220px; line-height: 1.35;" title="${lead.budget || ''}">
+                  ${lead.budget ? (lead.budget.length > 50 ? lead.budget.substring(0, 50) + '...' : lead.budget) : '<span style="color:#94A3B8;">-</span>'}
+                </div>
+              </td>
+              <td>
+                <select class="status-select ${statusClass}" data-id="${lead.id}">
+                  <option value="Baru" ${currentStatus === "Baru" ? "selected" : ""}>🟡 Baru</option>
+                  <option value="Follow-up" ${currentStatus === "Follow-up" ? "selected" : ""}>🔵 Follow-up</option>
+                  <option value="SPK / Deal" ${currentStatus === "SPK / Deal" ? "selected" : ""}>🟢 SPK / Deal</option>
+                  <option value="Batal" ${currentStatus === "Batal" ? "selected" : ""}>🔴 Batal</option>
+                </select>
+              </td>
+              <td style="text-align: center;">
+                <div style="display: flex; gap: 4px; justify-content: center;">
+                  <button class="btn-action-icon btn-view-lead" data-id="${lead.id}" title="Lihat Detail Kuesioner">👁️</button>
+                  <button class="btn-danger-sm btn-delete-lead" data-id="${lead.id}" title="Hapus Lead">✕</button>
+                </div>
+              </td>
+            </tr>
+          `;
+        }).join("");
+
+        // Attach listeners
+        tbody.querySelectorAll(".btn-delete-lead").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const id = btn.dataset.id;
+            if (confirm("Hapus data leads customer ini?")) {
+              const cur = getLeads().filter(l => l.id !== id);
+              saveLeads(cur);
+              showToast("Data leads berhasil dihapus!");
+            }
+          });
+        });
+
+        tbody.querySelectorAll(".btn-view-lead").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const id = btn.dataset.id;
+            const lead = getLeads().find(l => l.id === id);
+            if (lead) openLeadDetail(lead);
+          });
+        });
+
+        tbody.querySelectorAll(".status-select").forEach(sel => {
+          sel.addEventListener("change", (e) => {
+            const id = sel.dataset.id;
+            const newStatus = e.target.value;
+            const cur = getLeads();
+            const target = cur.find(l => l.id === id);
+            if (target) {
+              target.status = newStatus;
+              saveLeads(cur);
+              showToast(`Status leads ${target.name} diubah ke: ${newStatus}`);
+            }
+          });
+        });
+      }
+
+      // Filter & Search events
+      document.getElementById("leadSearchInput")?.addEventListener("input", renderLeads);
+      document.getElementById("leadFilterSelect")?.addEventListener("change", renderLeads);
+
+      // Export CSV
+      document.getElementById("btnExportCsv")?.addEventListener("click", () => {
+        const leads = getLeads();
+        if (leads.length === 0) {
+          alert("Belum ada data leads untuk diekspor.");
+          return;
+        }
+
+        const headers = ["ID", "Waktu", "Nama Customer", "WhatsApp", "Kota", "Mobil Diminati", "Rencana Beli", "Pembayaran", "Budget / Catatan", "Status"];
+        const rows = leads.map(l => [
+          l.id || "",
+          l.date || "",
+          `"${(l.name || "").replace(/"/g, '""')}"`,
+          `"${l.phone || ""}"`,
+          `"${(l.city || "").replace(/"/g, '""')}"`,
+          `"${(l.car || "").replace(/"/g, '""')}"`,
+          `"${(l.plan || "").replace(/"/g, '""')}"`,
+          `"${(l.payment || "").replace(/"/g, '""')}"`,
+          `"${(l.budget || "").replace(/"/g, '""')}"`,
+          l.status || "Baru"
+        ]);
+
+        const csvContent = "data:text/csv;charset=utf-8," + [headers.join(","), ...rows.map(r => r.join(","))].join("\n");
+        const encodedUri = encodeURI(csvContent);
+        const link = document.createElement("a");
+        link.setAttribute("href", encodedUri);
+        link.setAttribute("download", `Leads_Toyota_KiaraCondong_${new Date().toISOString().slice(0, 10)}.csv`);
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        showToast("File CSV berhasil diekspor!");
+      });
+
+      // Clear All Leads
+      document.getElementById("btnClearAllLeads")?.addEventListener("click", () => {
+        if (confirm("PERINGATAN: Apakah Anda yakin ingin MENGHAPUS SEMUA data leads kuesioner? Tindakan ini tidak dapat dibatalkan.")) {
+          saveLeads([]);
+          showToast("Seluruh riwayat leads telah dibersihkan.");
+        }
+      });
+
+      // Seed Sample Leads
+      document.getElementById("btnSeedSampleLeads")?.addEventListener("click", () => {
+        const seeds = [
+          {
+            id: "LEAD-TKC-" + Math.floor(100 + Math.random() * 900),
+            date: new Date().toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric" }) + ", 10:15",
+            name: "Bpk. Dian Hidayat",
+            phone: "081299887766",
+            city: "Kota Bandung",
+            car: "All New Kijang Innova Zenix HEV",
+            plan: "Bulan Ini (Segera)",
+            payment: "Kredit (DP Ringan)",
+            budget: "Rencana DP 80 jt, warna hitam",
+            status: "Baru"
+          },
+          {
+            id: "LEAD-TKC-" + Math.floor(100 + Math.random() * 900),
+            date: new Date().toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric" }) + ", 09:30",
+            name: "Ibu Ratna Dewi",
+            phone: "085611223344",
+            city: "Kab. Bandung Barat",
+            car: "All New Yaris Cross HEV",
+            plan: "Bulan Ini (Segera)",
+            payment: "Cash / Tunai",
+            budget: "Cari diskon promo akhir tahun",
+            status: "Baru"
+          }
+        ];
+        const cur = getLeads();
+        saveLeads([...seeds, ...cur]);
+        showToast("2 sampel data leads baru berhasil ditambahkan!");
+      });
+
+      // Lead Detail Modal
+      const leadDetailModal = document.getElementById("leadDetailModal");
+      const leadDetailContent = document.getElementById("leadDetailContent");
+      const btnLeadDetailWa = document.getElementById("btnLeadDetailWa");
+
+      function openLeadDetail(lead) {
+        if (!leadDetailModal || !leadDetailContent) return;
+        const cleanPhone = (lead.phone || "").replace(/[^0-9]/g, "");
+        const waPhone = cleanPhone.startsWith("0") ? "62" + cleanPhone.slice(1) : cleanPhone;
+        const prof = getSalesProfile();
+        const sName = prof.name ? (prof.name.toLowerCase().includes("dery") ? prof.name : "Dery Nursandi") : "Dery Nursandi";
+        const waMsg = encodeURIComponent(`Halo ${lead.name}, saya Pak ${sName} (Tunas Toyota Kiara Condong). Kami telah menerima kuesioner Anda untuk unit ${lead.car}. Boleh kami bantu penawaran terbaiknya?`);
+
+        leadDetailContent.innerHTML = `
+          <div style="background: #F8FAFC; border: 1px solid var(--border-color); border-radius: 12px; padding: 1rem;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+              <span style="font-size: 0.75rem; color: #64748B; font-weight: 700;">ID LEAD: ${lead.id || '-'}</span>
+              <span style="font-size: 0.75rem; color: #64748B;">📅 ${lead.date || '-'}</span>
+            </div>
+            <div style="font-size: 1.25rem; font-weight: 800; color: #0F172A;">${lead.name || '-'}</div>
+            <div style="font-size: 0.9rem; color: #475569; margin-top: 2px;">📍 Domisili: <strong>${lead.city || '-'}</strong></div>
+            <div style="font-size: 0.9rem; color: #475569; margin-top: 2px;">📞 Kontak: <strong>${lead.phone || '-'}</strong></div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem;">
+            <div style="background: #FFFFFF; border: 1px solid var(--border-color); border-radius: 10px; padding: 0.85rem;">
+              <div style="font-size: 0.75rem; color: #64748B; font-weight: 700; text-transform: uppercase;">Unit Diminati</div>
+              <div style="font-size: 1rem; font-weight: 800; color: var(--toyota-red); margin-top: 4px;">${lead.car || '-'}</div>
+            </div>
+            <div style="background: #FFFFFF; border: 1px solid var(--border-color); border-radius: 10px; padding: 0.85rem;">
+              <div style="font-size: 0.75rem; color: #64748B; font-weight: 700; text-transform: uppercase;">Rencana Beli</div>
+              <div style="font-size: 0.95rem; font-weight: 800; color: #0F172A; margin-top: 4px;">${lead.plan || '-'}</div>
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem;">
+            <div style="background: #FFFFFF; border: 1px solid var(--border-color); border-radius: 10px; padding: 0.85rem;">
+              <div style="font-size: 0.75rem; color: #64748B; font-weight: 700; text-transform: uppercase;">Metode Pembayaran</div>
+              <div style="font-size: 0.9rem; font-weight: 700; color: #0F172A; margin-top: 4px;">${lead.payment || '-'}</div>
+            </div>
+            <div style="background: #FFFFFF; border: 1px solid var(--border-color); border-radius: 10px; padding: 0.85rem;">
+              <div style="font-size: 0.75rem; color: #64748B; font-weight: 700; text-transform: uppercase;">Status Follow-Up</div>
+              <div style="font-size: 0.9rem; font-weight: 800; color: #059669; margin-top: 4px;">${lead.status || 'Baru'}</div>
+            </div>
+          </div>
+
+          <div style="background: #FFFBEB; border: 1px solid #FDE68A; border-radius: 10px; padding: 0.85rem;">
+            <div style="font-size: 0.75rem; color: #92400E; font-weight: 800; text-transform: uppercase;">Catatan Budget DP & Kebutuhan Khusus:</div>
+            <div style="font-size: 0.875rem; color: #78350F; margin-top: 4px; line-height: 1.5;">${lead.budget || 'Tidak ada catatan tambahan.'}</div>
+          </div>
+        `;
+
+        if (btnLeadDetailWa) {
+          btnLeadDetailWa.href = `https://wa.me/${waPhone}?text=${waMsg}`;
+        }
+
+        leadDetailModal.classList.add("active");
+      }
+
+      document.getElementById("closeLeadDetailBtn")?.addEventListener("click", () => leadDetailModal.classList.remove("active"));
+      document.getElementById("btnCloseLeadDetailModal")?.addEventListener("click", () => leadDetailModal.classList.remove("active"));
+
+      // Manual Lead Modal
+      const addLeadModal = document.getElementById("addLeadModal");
+      const mLeadCar = document.getElementById("mLeadCar");
+
+      document.getElementById("btnOpenAddLeadModal")?.addEventListener("click", () => {
+        if (!addLeadModal) return;
+        if (mLeadCar && window.TOYOTA_DATA && window.TOYOTA_DATA.vehicles) {
+          mLeadCar.innerHTML = window.TOYOTA_DATA.vehicles.map(v => `<option value="${v.name}">${v.name} (${v.priceFormatted || ''})</option>`).join("");
+        }
+        addLeadModal.classList.add("active");
+      });
+
+      document.getElementById("closeAddLeadBtn")?.addEventListener("click", () => addLeadModal.classList.remove("active"));
+      document.getElementById("cancelAddLeadBtn")?.addEventListener("click", () => addLeadModal.classList.remove("active"));
+
+      document.getElementById("manualLeadForm")?.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const now = new Date();
+        const dateStr = now.toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric" }) + ", " + now.toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" });
+
+        const newLead = {
+          id: "LEAD-TKC-" + Math.floor(100 + Math.random() * 900),
+          date: dateStr,
+          name: document.getElementById("mLeadName")?.value || "",
+          phone: document.getElementById("mLeadPhone")?.value || "",
+          city: document.getElementById("mLeadCity")?.value || "",
+          car: document.getElementById("mLeadCar")?.value || "",
+          plan: document.getElementById("mLeadPlan")?.value || "",
+          payment: document.getElementById("mLeadPayment")?.value || "",
+          budget: document.getElementById("mLeadBudget")?.value || "",
+          status: "Baru"
+        };
+
+        const cur = getLeads();
+        saveLeads([newLead, ...cur]);
+        addLeadModal.classList.remove("active");
+        document.getElementById("manualLeadForm").reset();
+        showToast("Lead manual berhasil disimpan!");
+      });
+
+      /* =========================================================================
+         2. TEST DRIVE & TRADE-IN MANAGEMENT
+         ========================================================================= */
+      function renderTestDrives() {
+        const tbody = document.getElementById("testDriveTableBody");
+        if (!tbody) return;
+
+        const demoTestDrives = [
+          {
+            date: "16 Nov 2026, 09:00",
+            name: "Bpk. Dimas Wardhana",
+            phone: "081299887766",
+            car: "All New Yaris Cross Hybrid",
+            location: "Jl. Buah Batu No. 120, Bandung (Rumah)",
+            schedule: "Sabtu, 21 Nov 2026 • 10:00 WIB"
+          },
+          {
+            date: "15 Nov 2026, 15:30",
+            name: "Ibu Jessica Tan",
+            phone: "081822334455",
+            car: "All New Kijang Innova Zenix HEV",
+            location: "Showroom Tunas Toyota Kiara Condong",
+            schedule: "Minggu, 22 Nov 2026 • 14:00 WIB"
+          }
+        ];
+
+        tbody.innerHTML = demoTestDrives.map(td => `
+          <tr>
+            <td style="color: var(--text-muted); font-size: 0.785rem;">${td.date}</td>
+            <td><strong>${td.name}</strong></td>
+            <td>
+              <div style="font-weight: 700;">${td.phone}</div>
+              <a href="https://wa.me/62${td.phone.slice(1)}?text=${encodeURIComponent('Halo ' + td.name + ', saya Pak Dery dari Tunas Toyota Kiara Condong. Terkait permohonan Test Drive unit ' + td.car + ', kami konfirmasi jadwalnya...')}" target="_blank" class="btn-wa-sm" style="margin-top:4px;">💬 Chat WA</a>
+            </td>
+            <td><strong style="color: var(--toyota-dark);">${td.car}</strong></td>
+            <td style="font-size: 0.8rem;">📍 ${td.location}</td>
+            <td><span class="lead-badge" style="background:#E0F2FE; color:#0369A1;">📅 ${td.schedule}</span></td>
+            <td>
+              <a href="https://wa.me/62${td.phone.slice(1)}?text=${encodeURIComponent('Halo ' + td.name + ', saya Pak Dery dari Tunas Toyota Kiara Condong. Jadwal test drive unit ' + td.car + ' telah kami siapkan...')}" target="_blank" class="btn btn-primary" style="padding: 0.35rem 0.75rem; font-size: 0.75rem;">Konfirmasi Jadwal</a>
+            </td>
+          </tr>
+        `).join("");
+      }
+
+      /* =========================================================================
+         3. UBAH DATA & HARGA MOBIL
+         ========================================================================= */
+      function getVehicles() {
+        try {
+          const custom = localStorage.getItem("tunas_custom_vehicles");
+          if (custom) {
+            const parsed = JSON.parse(custom);
+            if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+          }
+        } catch (e) {}
+
+        if (window.TOYOTA_DATA && window.TOYOTA_DATA.vehicles) {
+          return window.TOYOTA_DATA.vehicles;
+        }
+        return [];
+      }
+
+      function saveVehicles(vehicles) {
+        localStorage.setItem("tunas_custom_vehicles", JSON.stringify(vehicles));
+        renderCars();
+      }
+
+      function renderCars() {
+        const vehicles = getVehicles();
+        const tbody = document.getElementById("carsTableBody");
+        const badgeCount = document.getElementById("badgeCarsCount");
+        const metricTotal = document.getElementById("metricTotalCars");
+        const searchVal = (document.getElementById("carSearchInput")?.value || "").toLowerCase();
+        const catVal = document.getElementById("carCategoryFilter")?.value || "all";
+
+        if (badgeCount) badgeCount.textContent = vehicles.length;
+        if (metricTotal) metricTotal.textContent = vehicles.length;
+
+        const filtered = vehicles.filter(car => {
+          const matchSearch = (car.name || "").toLowerCase().includes(searchVal);
+          if (!matchSearch) return false;
+          if (catVal !== "all" && car.category !== catVal) return false;
+          return true;
+        });
+
+        if (!tbody) return;
+
+        tbody.innerHTML = filtered.map(car => `
+          <tr>
+            <td style="width: 80px;">
+              <img src="${car.image}" alt="${car.name}" style="width: 70px; height: 45px; object-fit: contain; border-radius: 6px; background: #F1F5F9; padding: 2px;" onerror="this.src='mobil/zenix.webp'">
+            </td>
+            <td>
+              <div style="font-weight: 800; font-size: 0.9rem; color: var(--toyota-dark);">${car.name}</div>
+              <div style="font-size: 0.75rem; color: var(--text-muted);">${car.tagline || ''}</div>
+            </td>
+            <td>
+              <span class="lead-badge">${car.category || '-'}</span>
+            </td>
+            <td>
+              <strong style="color: var(--toyota-red); font-size: 0.95rem;">${car.priceFormatted || ('Rp ' + (car.price || 0).toLocaleString('id-ID'))}</strong>
+            </td>
+            <td>${car.dpFormatted || '-'}</td>
+            <td>${car.angsuranFormatted || '-'}</td>
+            <td>
+              ${car.badge ? `<span class="lead-badge segera" style="font-weight: 800;">${car.badge}</span>` : '<span style="color: #94A3B8;">-</span>'}
+            </td>
+            <td>
+              <button class="btn btn-outline btn-edit-car" data-id="${car.id}" style="padding: 0.35rem 0.75rem; font-size: 0.785rem;">
+                ✏️ Edit
+              </button>
+            </td>
+          </tr>
+        `).join("");
+
+        tbody.querySelectorAll(".btn-edit-car").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const id = btn.dataset.id;
+            const car = getVehicles().find(c => c.id === id);
+            if (car) openEditCarModal(car);
+          });
+        });
+      }
+
+      document.getElementById("carSearchInput")?.addEventListener("input", renderCars);
+      document.getElementById("carCategoryFilter")?.addEventListener("change", renderCars);
+
+      document.getElementById("btnResetAllCars")?.addEventListener("click", () => {
+        if (confirm("Kembalikan seluruh daftar harga dan spesifikasi mobil ke pengaturan awal bawaan?")) {
+          localStorage.removeItem("tunas_custom_vehicles");
+          renderCars();
+          showToast("Harga seluruh mobil berhasil di-reset ke bawaan!");
+        }
+      });
+
+      // Edit Car Modal
+      const editCarModal = document.getElementById("editCarModal");
+      function openEditCarModal(car) {
+        if (!editCarModal) return;
+        document.getElementById("editCarId").value = car.id;
+        document.getElementById("editCarName").value = car.name || "";
+        document.getElementById("editCarCategory").value = car.category || "MPV";
+        document.getElementById("editCarBadge").value = car.badge || "";
+        document.getElementById("editCarPriceOtr").value = car.price || 0;
+        document.getElementById("editCarPriceFormatted").value = car.priceFormatted || "";
+        document.getElementById("editCarDpFormatted").value = car.dpFormatted || "";
+        document.getElementById("editCarAngsuran").value = car.angsuranFormatted || "";
+
+        document.getElementById("editCarEngine").value = car.specs?.engine || "";
+        document.getElementById("editCarTransmission").value = car.specs?.transmission || "";
+        document.getElementById("editCarSeating").value = car.specs?.seating || "";
+        document.getElementById("editCarPower").value = car.specs?.power || "";
+
+        editCarModal.classList.add("active");
+      }
+
+      document.getElementById("closeEditCarBtn")?.addEventListener("click", () => editCarModal.classList.remove("active"));
+      document.getElementById("cancelEditCarBtn")?.addEventListener("click", () => editCarModal.classList.remove("active"));
+
+      document.getElementById("editCarForm")?.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const id = document.getElementById("editCarId").value;
+        const vehicles = [...getVehicles()];
+        const idx = vehicles.findIndex(c => c.id === id);
+
+        if (idx !== -1) {
+          vehicles[idx].name = document.getElementById("editCarName").value;
+          vehicles[idx].category = document.getElementById("editCarCategory").value;
+          vehicles[idx].badge = document.getElementById("editCarBadge").value;
+          vehicles[idx].price = parseInt(document.getElementById("editCarPriceOtr").value) || vehicles[idx].price;
+          vehicles[idx].priceFormatted = document.getElementById("editCarPriceFormatted").value;
+          vehicles[idx].dpFormatted = document.getElementById("editCarDpFormatted").value;
+          vehicles[idx].angsuranFormatted = document.getElementById("editCarAngsuran").value;
+
+          vehicles[idx].specs = vehicles[idx].specs || {};
+          vehicles[idx].specs.engine = document.getElementById("editCarEngine").value;
+          vehicles[idx].specs.transmission = document.getElementById("editCarTransmission").value;
+          vehicles[idx].specs.seating = document.getElementById("editCarSeating").value;
+          vehicles[idx].specs.power = document.getElementById("editCarPower").value;
+
+          saveVehicles(vehicles);
+          editCarModal.classList.remove("active");
+          showToast(`Data mobil ${vehicles[idx].name} berhasil disimpan!`);
+        }
+      });
+
+      /* =========================================================================
+         4. KELOLA PROMO SHOWROOM
+         ========================================================================= */
+      const defaultPromos = [
+        {
+          id: "PROMO-01",
+          badge: "SUPER DEAL BANDUNG",
+          title: "Paket DP Super Ringan Mulai 10%",
+          subtitle: "Mulai DP 13 Jt-an • OTR Bandung",
+          desc: "Bawa pulang Toyota impian keluarga Anda dengan uang muka paling terjangkau se-Jawa Barat serta proses approval leasing instan.",
+          perks: ["DP Mulai 10% Semua Model", "Proses Cepat 1 Hari Kerja", "Gratis Asuransi All-Risk 1 Tahun", "Bonus Kaca Film & Karpet Eksklusif"],
+          expiry: "Berlaku Bulan Ini",
+          waText: "Halo Pak Dery Tunas Toyota Kiara Condong, saya ingin info Promo DP Super Ringan 10%."
+        },
+        {
+          id: "PROMO-02",
+          badge: "BUNGA SPESIAL",
+          title: "Program Bunga Rendah 0% & Tenor Fleksibel",
+          subtitle: "Bunga 0% Hingga 2 Tahun",
+          desc: "Bebas cicil tanpa bunga tambahan untuk model Zenix, Veloz, dan Raize dengan tenor fleksibel hingga 7 tahun dari leasing rekanan resmi.",
+          perks: ["Bunga 0% Tenor 1-2 Tahun", "Pilihan Tenor Hingga 7 Tahun", "Angsuran Tetap (Fixed Rate)", "Tanpa Biaya Provisi Tambahan"],
+          expiry: "Unit Terbatas",
+          waText: "Halo Pak Dery Tunas Toyota Kiara Condong, saya ingin info Program Bunga 0% Toyota."
+        },
+        {
+          id: "PROMO-03",
+          badge: "TRADE-IN HERO",
+          title: "Spesial Tukar Tambah (Trade-In) Semua Merk",
+          subtitle: "Extra Cashback Up to Rp 15 Juta",
+          desc: "Tukarkan mobil lama Anda merk apapun dengan Toyota baru. Penaksiran harga resmi langsung di tempat dengan penawaran tertinggi.",
+          perks: ["Penaksiran Harga Cepat & Transparan", "Extra Cashback s/d 15 Juta", "Mobil Lama Langsung Jadi Uang Muka", "Gratis Towing Jemput Unit Lama"],
+          expiry: "Selama Kuota Ada",
+          waText: "Halo Pak Dery Tunas Toyota Kiara Condong, saya ingin info Program Tukar Tambah (Trade-In) Toyota."
+        },
+        {
+          id: "PROMO-04",
+          badge: "AFTER SALES EXTRA",
+          title: "Gratis Servis & Garansi Baterai HEV 8 Tahun",
+          subtitle: "Bebas Biaya Servis & Suku Cadang",
+          desc: "Nikmati ketenangan berkendara dengan T-Care: bebas biaya jasa dan spare parts servis berkala resmi, plus jaminan garansi baterai hybrid 8 tahun.",
+          perks: ["Gratis Biaya Jasa Servis Berkala", "Gratis Spare Parts Resmi Toyota", "Garansi Baterai Hybrid 8 Thn / 160.000 Km", "Layanan Emergency 24 Jam Jawa Barat"],
+          expiry: "Program Resmi TAM",
+          waText: "Halo Pak Dery Tunas Toyota Kiara Condong, saya ingin konsultasi promo dan paket servis resmi Toyota."
+        }
+      ];
+
+      function getPromos() {
+        try {
+          const saved = localStorage.getItem("tunas_promos");
+          if (saved) {
+            const parsed = JSON.parse(saved);
+            if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+          }
+        } catch (e) {}
+        return defaultPromos;
+      }
+
+      function savePromos(promos) {
+        localStorage.setItem("tunas_promos", JSON.stringify(promos));
+        renderPromos();
+      }
+
+      function renderPromos() {
+        const promos = getPromos();
+        const tbody = document.getElementById("promosTableBody");
+        if (!tbody) return;
+
+        tbody.innerHTML = promos.map(p => `
+          <tr>
+            <td><span class="lead-badge segera" style="font-weight: 800;">${p.badge}</span></td>
+            <td><strong>${p.title}</strong></td>
+            <td style="color: #059669; font-weight: 700;">${p.subtitle}</td>
+            <td style="font-size: 0.8rem; max-width: 250px;">
+              <div>${p.desc}</div>
+              <div style="color: var(--text-muted); font-size: 0.725rem; margin-top: 4px;">${(p.perks || []).join(" • ")}</div>
+            </td>
+            <td><span class="lead-badge">${p.expiry}</span></td>
+            <td>
+              <div style="display: flex; gap: 4px;">
+                <button class="btn btn-outline btn-edit-promo" data-id="${p.id}" style="padding: 0.35rem 0.65rem; font-size: 0.75rem;">✏️ Edit</button>
+                <button class="btn-danger-sm btn-delete-promo" data-id="${p.id}">✕</button>
+              </div>
+            </td>
+          </tr>
+        `).join("");
+
+        tbody.querySelectorAll(".btn-edit-promo").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const promo = getPromos().find(p => p.id === btn.dataset.id);
+            if (promo) openPromoModal(promo);
+          });
+        });
+
+        tbody.querySelectorAll(".btn-delete-promo").forEach(btn => {
+          btn.addEventListener("click", () => {
+            if (confirm("Hapus promo ini?")) {
+              const cur = getPromos().filter(p => p.id !== btn.dataset.id);
+              savePromos(cur);
+              showToast("Promo berhasil dihapus!");
+            }
+          });
+        });
+      }
+
+      const promoModal = document.getElementById("promoModal");
+      function openPromoModal(promo) {
+        if (!promoModal) return;
+        document.getElementById("promoId").value = promo ? promo.id : "";
+        document.getElementById("promoModalTitle").textContent = promo ? "🎁 Edit Paket Promo" : "🎁 Tambah Paket Promo Baru";
+        document.getElementById("promoTitleInput").value = promo ? promo.title : "";
+        document.getElementById("promoBadgeInput").value = promo ? promo.badge : "";
+        document.getElementById("promoSubtitleInput").value = promo ? promo.subtitle : "";
+        document.getElementById("promoExpiryInput").value = promo ? promo.expiry : "";
+        document.getElementById("promoDescInput").value = promo ? promo.desc : "";
+        document.getElementById("promoPerksInput").value = promo ? (promo.perks || []).join(", ") : "";
+        document.getElementById("promoWaTextInput").value = promo ? promo.waText : "Halo Pak Dery, saya ingin info promo ini.";
+        promoModal.classList.add("active");
+      }
+
+      document.getElementById("btnAddNewPromo")?.addEventListener("click", () => openPromoModal(null));
+      document.getElementById("closePromoBtn")?.addEventListener("click", () => promoModal.classList.remove("active"));
+      document.getElementById("cancelPromoBtn")?.addEventListener("click", () => promoModal.classList.remove("active"));
+
+      document.getElementById("promoForm")?.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const id = document.getElementById("promoId").value || ("PROMO-" + Date.now());
+        const perksRaw = document.getElementById("promoPerksInput").value;
+        const perks = perksRaw.split(/[,\n]/).map(s => s.trim()).filter(Boolean);
+
+        const promoObj = {
+          id: id,
+          title: document.getElementById("promoTitleInput").value,
+          badge: document.getElementById("promoBadgeInput").value,
+          subtitle: document.getElementById("promoSubtitleInput").value,
+          expiry: document.getElementById("promoExpiryInput").value,
+          desc: document.getElementById("promoDescInput").value,
+          perks: perks,
+          waText: document.getElementById("promoWaTextInput").value
+        };
+
+        const promos = [...getPromos()];
+        const idx = promos.findIndex(p => p.id === id);
+        if (idx !== -1) {
+          promos[idx] = promoObj;
+        } else {
+          promos.push(promoObj);
+        }
+        savePromos(promos);
+        promoModal.classList.remove("active");
+        showToast("Paket promo berhasil disimpan!");
+      });
+
+      document.getElementById("btnResetPromos")?.addEventListener("click", () => {
+        if (confirm("Reset seluruh daftar promo ke paket bawaan?")) {
+          localStorage.removeItem("tunas_promos");
+          renderPromos();
+          showToast("Promo berhasil di-reset ke bawaan!");
+        }
+      });
+
+      /* =========================================================================
+         5. POSTER HERO SLIDER MANAGEMENT
+         ========================================================================= */
+      const defaultPosters = [
+        { id: "hero-1", name: "All New Kijang Innova Zenix HEV", category: "Hybrid EV", pdf: "brosur/zenix-hv.pdf", img: "brosur/posters/zenix-hv.jpg" },
+        { id: "hero-2", name: "The New Toyota Fortuner GR Sport", category: "SUV Tangguh", pdf: "brosur/fortuner.pdf", img: "brosur/posters/fortuner.jpg" },
+        { id: "hero-3", name: "All New Toyota Avanza", category: "MPV Keluarga", pdf: "brosur/avanza.pdf", img: "brosur/posters/avanza.jpg" },
+        { id: "hero-4", name: "All New Toyota Veloz", category: "Premium MPV", pdf: "brosur/veloz.pdf", img: "brosur/posters/veloz.jpg" },
+        { id: "hero-5", name: "All New Yaris Cross Hybrid", category: "Hybrid EV", pdf: "brosur/yaris-cross.pdf", img: "brosur/posters/yaris-cross.jpg" },
+        { id: "hero-6", name: "New Toyota Calya", category: "MPV Keluarga", pdf: "brosur/calya.pdf", img: "brosur/posters/calya.jpg" },
+        { id: "hero-7", name: "All New Agya & Agya GR Sport", category: "Hatchback", pdf: "brosur/agya.pdf", img: "brosur/posters/agya.jpg" },
+        { id: "hero-8", name: "All New Toyota Raize Turbo", category: "SUV Compact", pdf: "brosur/raize.pdf", img: "brosur/posters/raize.jpg" },
+        { id: "hero-9", name: "New Toyota Rush GR Sport", category: "SUV 7-Seater", pdf: "brosur/rush.pdf", img: "brosur/posters/rush.jpg" },
+        { id: "hero-10", name: "All New Toyota Alphard HEV", category: "Luxury Hybrid", pdf: "brosur/alphard.pdf", img: "brosur/posters/alphard.jpg" },
+        { id: "hero-11", name: "All New Toyota Vellfire HEV", category: "Luxury Hybrid", pdf: "brosur/vellfire.pdf", img: "brosur/posters/vellfire.jpg" },
+        { id: "hero-12", name: "All New Toyota Voxy", category: "High MPV", pdf: "brosur/voxy.pdf", img: "brosur/posters/voxy.jpg" },
+        { id: "hero-13", name: "Toyota Hilux Rangga", category: "Komersial & Niaga", pdf: "brosur/hilux-rangga.pdf", img: "brosur/posters/hilux-rangga.jpg" },
+        { id: "hero-14", name: "New Toyota Hilux 4x4", category: "Komersial & 4x4", pdf: "brosur/hilux.pdf", img: "brosur/posters/hilux.jpg" },
+        { id: "hero-15", name: "Toyota HiAce Premio & Commuter", category: "Komersial & Travel", pdf: "brosur/hiace.pdf", img: "brosur/posters/hiace.jpg" },
+        { id: "hero-16", name: "Corolla Cross Hybrid GR Sport", category: "Hybrid EV", pdf: "brosur/corolla-cross.pdf", img: "brosur/posters/corolla-cross.jpg" },
+        { id: "hero-17", name: "Toyota bZ4X All Electric (BEV)", category: "100% Electric", pdf: "brosur/bz4x.pdf", img: "brosur/posters/bz4x.jpg" },
+        { id: "hero-18", name: "All New Land Cruiser 300 GR Sport", category: "Luxury 4x4", pdf: "brosur/land-cruiser.pdf", img: "brosur/posters/land-cruiser.jpg" },
+        { id: "hero-19", name: "All New Toyota Camry HEV", category: "Sedan Hybrid", pdf: "brosur/camry.pdf", img: "brosur/posters/camry.jpg" },
+        { id: "hero-20", name: "New Corolla Altis Hybrid", category: "Sedan Hybrid", pdf: "brosur/corolla-altis.pdf", img: "brosur/posters/corolla-altis.jpg" },
+        { id: "hero-21", name: "All New Toyota Vios", category: "Sedan Fastback", pdf: "brosur/vios.pdf", img: "brosur/posters/vios.jpg" },
+        { id: "hero-22", name: "New Toyota Yaris GR Sport", category: "Gazoo Racing", pdf: "brosur/yaris-grs.pdf", img: "brosur/posters/yaris-grs.jpg" },
+        { id: "hero-23", name: "Toyota GR 86", category: "Gazoo Racing", pdf: "brosur/gr-86.pdf", img: "brosur/posters/gr-86.jpg" },
+        { id: "hero-24", name: "Toyota GR Corolla", category: "Gazoo Racing", pdf: "brosur/gr-corolla.pdf", img: "brosur/posters/gr-corolla.jpg" },
+        { id: "hero-25", name: "New Toyota GR Yaris", category: "Gazoo Racing", pdf: "brosur/gr-yaris.pdf", img: "brosur/posters/gr-yaris.jpg" },
+        { id: "hero-26", name: "Toyota Urban Cruiser", category: "Compact SUV", pdf: "brosur/urban-cruiser.pdf", img: "brosur/posters/urban-cruiser.jpg" }
+      ];
+
+      function getPosters() {
+        try {
+          const saved = localStorage.getItem("tunas_hero_posters");
+          if (saved) {
+            const parsed = JSON.parse(saved);
+            if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+          }
+        } catch (e) {}
+        return defaultPosters;
+      }
+
+      function savePosters(posters) {
+        localStorage.setItem("tunas_hero_posters", JSON.stringify(posters));
+        renderPosters();
+      }
+
+      function renderPosters() {
+        const posters = getPosters();
+        const tbody = document.getElementById("postersTableBody");
+        const countBadge = document.getElementById("badgePostersCount");
+        const countLabel = document.getElementById("postersCountLabel");
+
+        if (countBadge) countBadge.textContent = posters.length;
+        if (countLabel) countLabel.textContent = posters.length;
+        if (!tbody) return;
+
+        if (posters.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="7" style="text-align: center; padding: 2.5rem; color: #64748B;">Belum ada poster. Klik <strong>Tambah Banner Poster</strong> untuk menambahkan.</td></tr>`;
+          return;
+        }
+
+        tbody.innerHTML = posters.map((p, i) => `
+          <tr>
+            <td><strong>#${i + 1}</strong></td>
+            <td>
+              <div style="width: 120px; height: 68px; border-radius: 6px; overflow: hidden; background: #0F172A; border: 1px solid var(--border-color); display: flex; align-items: center; justify-content: center;">
+                <img src="${p.img}" alt="${p.name}" style="width: 100%; height: 100%; object-fit: contain;" onerror="this.src='brosur/posters/zenix-hv.jpg'">
+              </div>
+            </td>
+            <td>
+              <strong style="color: #0F172A; font-size: 0.95rem;">${p.name}</strong>
+            </td>
+            <td><span class="lead-badge" style="font-size: 0.75rem;">${p.category || '-'}</span></td>
+            <td style="font-size: 0.785rem; color: #64748B; max-width: 180px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;" title="${p.img}">
+              ${p.img.startsWith('data:') ? '<em>(File Gambar Upload Base64)</em>' : p.img}
+            </td>
+            <td style="font-size: 0.785rem; color: #2563EB;">
+              ${p.pdf ? `<a href="${p.pdf}" target="_blank" style="color: inherit; text-decoration: underline;">📄 ${p.pdf}</a>` : '<span style="color:#94A3B8;">-</span>'}
+            </td>
+            <td style="text-align: center;">
+              <div style="display: inline-flex; gap: 0.4rem;">
+                <button class="btn btn-outline btn-edit-poster" data-index="${i}" style="padding: 0.35rem 0.65rem; font-size: 0.75rem;" title="Edit Poster">✏️ Edit</button>
+                <button class="btn btn-outline btn-del-poster" data-index="${i}" style="padding: 0.35rem 0.65rem; font-size: 0.75rem; color: #EF4444; border-color: #FECACA;" title="Hapus Poster">🗑️</button>
+              </div>
+            </td>
+          </tr>
+        `).join("");
+
+        tbody.querySelectorAll(".btn-edit-poster").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const idx = parseInt(btn.dataset.index);
+            const posters = getPosters();
+            if (posters[idx]) openPosterModal(posters[idx], idx);
+          });
+        });
+
+        tbody.querySelectorAll(".btn-del-poster").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const idx = parseInt(btn.dataset.index);
+            const posters = getPosters();
+            const poster = posters[idx];
+            if (!poster) return;
+            if (confirm(`Hapus poster "${poster.name}" dari slider beranda?`)) {
+              posters.splice(idx, 1);
+              savePosters(posters);
+              showToast(`Poster "${poster.name}" berhasil dihapus.`);
+            }
+          });
+        });
+      }
+
+      const editPosterModal = document.getElementById("editPosterModal");
+      const posterModalTitle = document.getElementById("posterModalTitle");
+      const posterIndexInput = document.getElementById("posterIndex");
+      const posterNameInput = document.getElementById("posterNameInput");
+      const posterCategoryInput = document.getElementById("posterCategoryInput");
+      const posterImgInput = document.getElementById("posterImgInput");
+      const posterPdfInput = document.getElementById("posterPdfInput");
+      const posterPreviewImg = document.getElementById("posterPreviewImg");
+      const posterFileInput = document.getElementById("posterFileInput");
+
+      function openPosterModal(poster = null, idx = -1) {
+        if (!editPosterModal) return;
+        posterIndexInput.value = idx;
+        if (poster) {
+          posterModalTitle.textContent = "🖼️ Edit Slide Poster Banner Hero";
+          posterNameInput.value = poster.name || "";
+          posterCategoryInput.value = poster.category || "";
+          posterImgInput.value = poster.img || "";
+          posterPdfInput.value = poster.pdf || "";
+          posterPreviewImg.src = poster.img || "brosur/posters/zenix-hv.jpg";
+        } else {
+          posterModalTitle.textContent = "➕ Tambah Banner Poster Mobil Baru";
+          posterNameInput.value = "";
+          posterCategoryInput.value = "Toyota Astra";
+          posterImgInput.value = "";
+          posterPdfInput.value = "";
+          posterPreviewImg.src = "brosur/posters/zenix-hv.jpg";
+        }
+        if (posterFileInput) posterFileInput.value = "";
+        editPosterModal.classList.add("active");
+      }
+
+      document.getElementById("btnOpenAddPoster")?.addEventListener("click", () => openPosterModal(null, -1));
+      document.getElementById("btnResetPosters")?.addEventListener("click", () => {
+        if (confirm("Kembalikan poster slider ke 26 poster resmi bawaan? Semua perubahan kustom akan direset.")) {
+          localStorage.removeItem("tunas_hero_posters");
+          renderPosters();
+          showToast("Poster berhasil direset ke 26 poster resmi bawaan!");
+        }
+      });
+
+      document.getElementById("closePosterBtn")?.addEventListener("click", () => editPosterModal.classList.remove("active"));
+      document.getElementById("cancelPosterBtn")?.addEventListener("click", () => editPosterModal.classList.remove("active"));
+
+      // Live Preview typing URL/path
+      posterImgInput?.addEventListener("input", () => {
+        if (posterImgInput.value.trim()) {
+          posterPreviewImg.src = posterImgInput.value.trim();
+        }
+      });
+
+      // Upload file directly
+      posterFileInput?.addEventListener("change", (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        if (!file.type.startsWith("image/")) {
+          alert("File harus berupa gambar (JPG, PNG, WebP)!");
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = (loadEvt) => {
+          const dataUrl = loadEvt.target.result;
+          posterImgInput.value = dataUrl;
+          posterPreviewImg.src = dataUrl;
+        };
+        reader.readAsDataURL(file);
+      });
+
+      document.getElementById("editPosterForm")?.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const idx = parseInt(posterIndexInput.value);
+        const name = posterNameInput.value.trim();
+        const category = posterCategoryInput.value.trim();
+        const img = posterImgInput.value.trim();
+        const pdf = posterPdfInput.value.trim();
+
+        if (!name || !img) {
+          alert("Nama unit dan gambar poster wajib diisi!");
+          return;
+        }
+
+        const posters = [...getPosters()];
+        if (idx >= 0 && posters[idx]) {
+          posters[idx].name = name;
+          posters[idx].category = category;
+          posters[idx].img = img;
+          posters[idx].pdf = pdf;
+          showToast(`Poster "${name}" berhasil diperbarui!`);
+        } else {
+          posters.unshift({
+            id: "hero-custom-" + Date.now(),
+            name: name,
+            category: category,
+            img: img,
+            pdf: pdf
+          });
+          showToast(`Poster baru "${name}" berhasil ditambahkan ke slider!`);
+        }
+
+        savePosters(posters);
+        editPosterModal.classList.remove("active");
+      });
+
+      /* =========================================================================
+         5B. TESTIMONIAL GALLERY MANAGEMENT
+         ========================================================================= */
+      const defaultTestimonials = [
+        { id: "testi-1", img: "testimoni/delivery-01.jpg", title: "Serah Terima Mobil Baru", sub: "Tunas Toyota Bandung", badge: "Unit Terkirim" },
+        { id: "testi-2", img: "testimoni/delivery-02.jpg", title: "Serah Terima Mobil Baru", sub: "Tunas Toyota Bandung", badge: "Unit Terkirim" },
+        { id: "testi-3", img: "testimoni/delivery-03.jpg", title: "Serah Terima Mobil Baru", sub: "Tunas Toyota Bandung", badge: "Unit Terkirim" },
+        { id: "testi-4", img: "testimoni/delivery-04.jpg", title: "Serah Terima Mobil Baru", sub: "Tunas Toyota Bandung", badge: "Unit Terkirim" },
+        { id: "testi-5", img: "testimoni/delivery-05.jpg", title: "Serah Terima Mobil Baru", sub: "Tunas Toyota Bandung", badge: "Unit Terkirim" },
+        { id: "testi-6", img: "testimoni/delivery-06.jpg", title: "Serah Terima Mobil Baru", sub: "Tunas Toyota Bandung", badge: "Unit Terkirim" },
+        { id: "testi-7", img: "testimoni/delivery-07.jpg", title: "Serah Terima Mobil Baru", sub: "Tunas Toyota Bandung", badge: "Unit Terkirim" },
+        { id: "testi-8", img: "testimoni/delivery-08.jpg", title: "Serah Terima Mobil Baru", sub: "Tunas Toyota Bandung", badge: "Unit Terkirim" },
+        { id: "testi-9", img: "testimoni/delivery-09.jpg", title: "Serah Terima Mobil Baru", sub: "Tunas Toyota Bandung", badge: "Unit Terkirim" },
+        { id: "testi-10", img: "testimoni/delivery-10.jpg", title: "Serah Terima Mobil Baru", sub: "Tunas Toyota Bandung", badge: "Unit Terkirim" },
+        { id: "testi-11", img: "testimoni/delivery-11.jpg", title: "Serah Terima Mobil Baru", sub: "Tunas Toyota Bandung", badge: "Unit Terkirim" },
+        { id: "testi-12", img: "testimoni/delivery-12.jpg", title: "Serah Terima Mobil Baru", sub: "Tunas Toyota Bandung", badge: "Unit Terkirim" },
+        { id: "testi-13", img: "testimoni/delivery-13.jpg", title: "Serah Terima Mobil Baru", sub: "Tunas Toyota Bandung", badge: "Unit Terkirim" },
+        { id: "testi-14", img: "testimoni/delivery-14.jpg", title: "Serah Terima Mobil Baru", sub: "Tunas Toyota Bandung", badge: "Unit Terkirim" },
+        { id: "testi-15", img: "testimoni/delivery-15.jpg", title: "Serah Terima Mobil Baru", sub: "Tunas Toyota Bandung", badge: "Unit Terkirim" }
+      ];
+
+      function getTestimonials() {
+        try {
+          const saved = localStorage.getItem("tunas_custom_testimonials");
+          if (saved) {
+            const parsed = JSON.parse(saved);
+            if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+          }
+        } catch (e) {}
+        return defaultTestimonials;
+      }
+
+      function saveTestimonials(list) {
+        localStorage.setItem("tunas_custom_testimonials", JSON.stringify(list));
+        renderTestimonials();
+      }
+
+      function renderTestimonials() {
+        const list = getTestimonials();
+        const grid = document.getElementById("testimonialCardsGrid");
+        const countBadge = document.getElementById("badgeTestimonialsCount");
+        const countLabel = document.getElementById("testimonialCountLabel");
+
+        if (countBadge) countBadge.textContent = list.length;
+        if (countLabel) countLabel.textContent = list.length;
+
+        if (!grid) return;
+
+        if (list.length === 0) {
+          grid.innerHTML = `
+            <div style="grid-column: 1 / -1; padding: 3rem 1rem; text-align: center; background: #F8FAFC; border: 2px dashed #CBD5E1; border-radius: 12px;">
+              <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">🖼️</div>
+              <div style="font-size: 1.1rem; font-weight: 700; color: #1E293B;">Belum Ada Foto Testimoni</div>
+              <div style="font-size: 0.85rem; color: #64748B; margin-bottom: 1rem;">Galeri testimoni saat ini kosong. Klik tombol di bawah untuk menambah foto baru atau reset ke foto bawaan.</div>
+              <button type="button" class="btn btn-primary" onclick="document.getElementById('btnOpenAddTestimonial').click()">+ Tambah Foto Pertama</button>
+            </div>
+          `;
+          return;
+        }
+
+        grid.innerHTML = list.map((item, index) => `
+          <div class="content-card" style="padding: 0; overflow: hidden; border: 1px solid var(--border-color); border-radius: 12px; display: flex; flex-direction: column; transition: all 0.2s ease; box-shadow: 0 2px 8px rgba(0,0,0,0.04);">
+            <div style="position: relative; width: 100%; height: 210px; background: #0F172A; overflow: hidden;">
+              <img src="${item.img}" alt="${item.title || 'Serah Terima'}" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.src='testimoni/delivery-01.jpg'">
+              <span class="lead-badge" style="position: absolute; top: 10px; left: 10px; background: rgba(16, 185, 129, 0.95); color: #FFFFFF; font-weight: 700; box-shadow: 0 2px 6px rgba(0,0,0,0.25);">
+                ✓ ${item.badge || 'Unit Terkirim'}
+              </span>
+              <span style="position: absolute; top: 10px; right: 10px; background: rgba(15, 23, 42, 0.75); color: #FFFFFF; font-size: 0.75rem; font-weight: 700; padding: 0.2rem 0.5rem; border-radius: 6px;">
+                #${index + 1}
+              </span>
+            </div>
+            <div style="padding: 1rem; flex: 1; display: flex; flex-direction: column; justify-content: space-between;">
+              <div>
+                <div style="font-size: 0.95rem; font-weight: 800; color: #0F172A; margin-bottom: 0.25rem;">
+                  ${item.title || 'Serah Terima Mobil Baru'}
+                </div>
+                <div style="font-size: 0.8rem; color: #64748B; margin-bottom: 0.65rem;">
+                  📍 ${item.sub || 'Tunas Toyota Bandung'}
+                </div>
+                <div style="font-size: 0.725rem; color: #94A3B8; word-break: break-all; margin-bottom: 0.85rem; font-family: monospace; background: #F1F5F9; padding: 0.25rem 0.5rem; border-radius: 4px;">
+                  ${item.img.startsWith('data:') ? '[Foto Upload Lokal]' : item.img}
+                </div>
+              </div>
+              <div style="display: flex; gap: 0.5rem; border-top: 1px solid var(--border-color); padding-top: 0.75rem;">
+                <button type="button" class="btn btn-outline btn-edit-testi" data-id="${item.id || index}" style="flex: 1; padding: 0.45rem; font-size: 0.8rem;">
+                  ✏️ Edit
+                </button>
+                <button type="button" class="btn btn-del-testi" data-id="${item.id || index}" style="flex: 1; padding: 0.45rem; font-size: 0.8rem; background: #FEE2E2; color: #DC2626; border: 1px solid #FECACA; border-radius: 6px; font-weight: 700; cursor: pointer; transition: all 0.2s;">
+                  🗑️ Hapus
+                </button>
+              </div>
+            </div>
+          </div>
+        `).join("");
+
+        // Attach event listeners
+        grid.querySelectorAll(".btn-edit-testi").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const id = btn.dataset.id;
+            const currentList = getTestimonials();
+            const item = currentList.find(t => (t.id || "") == id) || currentList[parseInt(id)];
+            if (item) openTestimonialModal(item);
+          });
+        });
+
+        grid.querySelectorAll(".btn-del-testi").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const id = btn.dataset.id;
+            const currentList = getTestimonials();
+            const itemIdx = currentList.findIndex(t => (t.id || "") == id);
+            const actualIdx = itemIdx !== -1 ? itemIdx : parseInt(id);
+            const item = currentList[actualIdx];
+            
+            if (confirm(`Yakin ingin menghapus foto "${item ? item.title : 'Testimoni'}"? Foto ini akan langsung dihilangkan dari galeri beranda website.`)) {
+              currentList.splice(actualIdx, 1);
+              saveTestimonials(currentList);
+              showToast("Foto testimoni berhasil dihapus!");
+            }
+          });
+        });
+      }
+
+      // Modal controller for Testimonials
+      const testimonialModal = document.getElementById("testimonialModal");
+      const testiPreviewImg = document.getElementById("testiPreviewImg");
+      const testiPreviewPlaceholder = document.getElementById("testiPreviewPlaceholder");
+      const testiImgInput = document.getElementById("testiImgInput");
+      const testiFileInput = document.getElementById("testiFileInput");
+
+      function updateTestiPreview(src) {
+        if (src && src.trim()) {
+          testiPreviewImg.src = src;
+          testiPreviewImg.style.display = "block";
+          testiPreviewPlaceholder.style.display = "none";
+        } else {
+          testiPreviewImg.src = "";
+          testiPreviewImg.style.display = "none";
+          testiPreviewPlaceholder.style.display = "block";
+        }
+      }
+
+      testiImgInput?.addEventListener("input", (e) => {
+        updateTestiPreview(e.target.value);
+      });
+
+      // Handle direct file upload with canvas compression
+      testiFileInput?.addEventListener("change", (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+
+        const reader = new FileReader();
+        reader.onload = (loadEvent) => {
+          const rawUrl = loadEvent.target.result;
+          const img = new Image();
+          img.onload = () => {
+            const maxDim = 900;
+            let w = img.width;
+            let h = img.height;
+            if (w > maxDim || h > maxDim) {
+              if (w > h) {
+                h = Math.round((h * maxDim) / w);
+                w = maxDim;
+              } else {
+                w = Math.round((w * maxDim) / h);
+                h = maxDim;
+              }
+            }
+            const canvas = document.createElement("canvas");
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, w, h);
+            const compressed = canvas.toDataURL("image/jpeg", 0.85);
+            testiImgInput.value = compressed;
+            updateTestiPreview(compressed);
+          };
+          img.src = rawUrl;
+        };
+        reader.readAsDataURL(file);
+      });
+
+      function openTestimonialModal(item = null) {
+        if (!testimonialModal) return;
+        const modalTitle = document.getElementById("testimonialModalTitle");
+        const idInput = document.getElementById("testimonialId");
+        const titleInput = document.getElementById("testiTitleInput");
+        const subInput = document.getElementById("testiSubInput");
+        const badgeInput = document.getElementById("testiBadgeInput");
+
+        if (testiFileInput) testiFileInput.value = "";
+
+        if (item) {
+          modalTitle.textContent = "Edit Foto Testimoni";
+          idInput.value = item.id || "";
+          titleInput.value = item.title || "Serah Terima Mobil Baru";
+          subInput.value = item.sub || "Tunas Toyota Bandung";
+          badgeInput.value = item.badge || "Unit Terkirim";
+          testiImgInput.value = item.img || "";
+          updateTestiPreview(item.img);
+        } else {
+          modalTitle.textContent = "Tambah Foto Testimoni Baru";
+          idInput.value = "";
+          titleInput.value = "Serah Terima Mobil Baru";
+          subInput.value = "Tunas Toyota Bandung";
+          badgeInput.value = "Unit Terkirim";
+          testiImgInput.value = "";
+          updateTestiPreview("");
+        }
+
+        testimonialModal.classList.add("active");
+      }
+
+      document.getElementById("btnOpenAddTestimonial")?.addEventListener("click", () => openTestimonialModal());
+      document.getElementById("closeTestimonialBtn")?.addEventListener("click", () => testimonialModal.classList.remove("active"));
+      document.getElementById("cancelTestimonialBtn")?.addEventListener("click", () => testimonialModal.classList.remove("active"));
+
+      document.getElementById("testimonialForm")?.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const id = document.getElementById("testimonialId").value;
+        const title = document.getElementById("testiTitleInput").value.trim();
+        const sub = document.getElementById("testiSubInput").value.trim();
+        const badge = document.getElementById("testiBadgeInput").value.trim();
+        const img = document.getElementById("testiImgInput").value.trim();
+
+        if (!img) {
+          alert("Silakan pilih file gambar atau masukkan URL/path gambar terlebih dahulu!");
+          return;
+        }
+
+        const currentList = [...getTestimonials()];
+
+        if (id) {
+          const idx = currentList.findIndex(t => t.id === id);
+          if (idx !== -1) {
+            currentList[idx] = { id, title, sub, badge, img };
+          } else {
+            currentList.push({ id, title, sub, badge, img });
+          }
+          showToast("Foto testimoni berhasil diperbarui!");
+        } else {
+          const newId = "testi-" + Date.now();
+          currentList.unshift({ id: newId, title, sub, badge, img });
+          showToast("Foto testimoni baru berhasil ditambahkan!");
+        }
+
+        saveTestimonials(currentList);
+        testimonialModal.classList.remove("active");
+      });
+
+      document.getElementById("btnResetTestimonials")?.addEventListener("click", () => {
+        if (confirm("Kembalikan seluruh galeri testimoni ke 15 foto bawaan serah terima? Foto yang pernah ditambahkan manual akan direset.")) {
+          localStorage.removeItem("tunas_custom_testimonials");
+          renderTestimonials();
+          showToast("Galeri testimoni berhasil di-reset ke 15 foto bawaan!");
+        }
+      });
+
+      /* =========================================================================
+         6. PROFIL SALES EXECUTIVE & KONTAK
+         ========================================================================= */
+      const defaultSalesProfile = {
+        name: "Dery Nursandi",
+        role: "Senior Sales Executive • Tunas Toyota Kiara Condong",
+        specialty: "⭐ 10+ Thn Pengalaman • 1.500+ Unit Terkirim",
+        quote: "Komitmen saya adalah memberikan transparansi harga terbaik, promo diskon maksimal, dan pelayanan ramah tuntas sampai mobil impian terparkir di garasi rumah Anda.",
+        phone: "+62 822-1120-6439",
+        waLink: "6282211206439",
+        email: "derynursandi2@gmail.com",
+        instagram: "https://www.instagram.com/dery_toyotajabar?dmpr=aTUycjZkcThnNzlt",
+        tiktok: "https://www.tiktok.com/@dery_toyotajabar?_r=1&_t=ZS-9BjB3DBXIxk",
+        facebook: "https://www.facebook.com/share/1Mb6jDzSnb/",
+        image: "assets/images/dery_profile.jpg"
+      };
+
+      function getSalesProfile() {
+        try {
+          const saved = localStorage.getItem("tunas_sales_profile");
+          if (saved) {
+            const p = JSON.parse(saved);
+            if (p && p.waLink !== "6282111441488" && p.phone !== "0821-1144-1488") return p;
+            localStorage.removeItem("tunas_sales_profile");
+          }
+        } catch (e) {}
+        return defaultSalesProfile;
+      }
+
+      function saveSalesProfile(profile) {
+        localStorage.setItem("tunas_sales_profile", JSON.stringify(profile));
+        renderSalesProfile();
+      }
+
+      function renderSalesProfile() {
+        const prof = getSalesProfile();
+        document.getElementById("salesNameInput").value = prof.name || "Dery Nursandi";
+        document.getElementById("salesRoleInput").value = prof.role || "";
+        document.getElementById("salesPhoneInput").value = prof.phone || "";
+        document.getElementById("salesWaLinkInput").value = prof.waLink || "";
+        if (document.getElementById("salesEmailInput")) {
+          document.getElementById("salesEmailInput").value = prof.email || "derynursandi2@gmail.com";
+        }
+        if (document.getElementById("salesInstagramInput")) {
+          document.getElementById("salesInstagramInput").value = prof.instagram || "https://www.instagram.com/dery_toyotajabar?dmpr=aTUycjZkcThnNzlt";
+        }
+        if (document.getElementById("salesTiktokInput")) {
+          document.getElementById("salesTiktokInput").value = prof.tiktok || "https://www.tiktok.com/@dery_toyotajabar?_r=1&_t=ZS-9BjB3DBXIxk";
+        }
+        if (document.getElementById("salesFacebookInput")) {
+          document.getElementById("salesFacebookInput").value = prof.facebook || "https://www.facebook.com/share/1Mb6jDzSnb/";
+        }
+        document.getElementById("salesSpecialtyInput").value = prof.specialty || "";
+        document.getElementById("salesQuoteInput").value = prof.quote || "";
+        document.getElementById("salesImageInput").value = prof.image || "assets/images/dery_profile.jpg";
+
+        // Topbar
+        const topName = document.getElementById("topSalesName");
+        if (topName) topName.textContent = "Pak " + prof.name;
+        const topRole = document.getElementById("topSalesRole");
+        if (topRole) topRole.textContent = prof.role ? prof.role.split("•")[0].trim() : "Sales Executive";
+        const topAvatar = document.getElementById("topAvatar");
+        if (topAvatar) topAvatar.textContent = (prof.name || "D")[0].toUpperCase();
+
+        const phoneDisplay = document.getElementById("metricPhoneDisplay");
+        if (phoneDisplay) phoneDisplay.textContent = prof.phone;
+        const salesSub = document.getElementById("metricSalesSub");
+        if (salesSub) salesSub.textContent = "Senior Sales: Pak " + prof.name + " (Online)";
+      }
+
+      document.getElementById("salesProfileForm")?.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const profile = {
+          name: document.getElementById("salesNameInput").value,
+          role: document.getElementById("salesRoleInput").value,
+          phone: document.getElementById("salesPhoneInput").value,
+          waLink: document.getElementById("salesWaLinkInput").value,
+          email: document.getElementById("salesEmailInput")?.value || "derynursandi2@gmail.com",
+          instagram: document.getElementById("salesInstagramInput")?.value || "",
+          tiktok: document.getElementById("salesTiktokInput")?.value || "",
+          facebook: document.getElementById("salesFacebookInput")?.value || "",
+          specialty: document.getElementById("salesSpecialtyInput").value,
+          quote: document.getElementById("salesQuoteInput").value,
+          image: document.getElementById("salesImageInput").value
+        };
+        saveSalesProfile(profile);
+        showToast("Profil Sales Pak " + profile.name + " berhasil disimpan!");
+      });
+
+      document.getElementById("btnResetSalesDefault")?.addEventListener("click", () => {
+        if (confirm("Kembalikan profil sales ke pengaturan awal Pak Dery Nursandi?")) {
+          localStorage.removeItem("tunas_sales_profile");
+          renderSalesProfile();
+          showToast("Profil sales direset ke bawaan Pak Dery Nursandi!");
+        }
+      });
+
+      // Initial Auth Check and Data Load
+      updateAuthUI();
+    });
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,4814 @@
+/* ==========================================================================
+   TUNAS TOYOTA KIARA CONDONG - COMPONENTS STYLESHEET
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. SMART STICKY HEADER & NAVBAR
+   -------------------------------------------------------------------------- */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  background-color: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  transition: all var(--transition-normal);
+  border-bottom: 1px solid rgba(203, 213, 225, 0.8);
+}
+
+.header.scrolled {
+  background-color: #FAFAF8;
+  box-shadow: 0 6px 24px -4px rgba(15, 23, 42, 0.12);
+  border-bottom: 1px solid rgba(203, 213, 225, 0.95);
+}
+
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 4.85rem;
+  min-height: 4.85rem;
+  gap: 1.25rem;
+}
+
+.brand-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  flex-shrink: 0;
+  padding: 0.2rem 0;
+  margin-left: 2rem;
+  transition: transform var(--transition-fast);
+}
+
+.brand-logo:hover {
+  transform: translateY(-1px);
+}
+
+.brand-logo img {
+  height: 40px;
+  max-height: 44px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.nav-links {
+  display: none;
+  align-items: center;
+  gap: 0.3rem;
+  list-style: none;
+  margin: 0;
+  padding: 0.3rem 0.4rem;
+  background: #EEF2F6;
+  border-radius: var(--radius-full);
+  border: 1px solid #CBD5E1;
+}
+
+@media (min-width: 1040px) {
+  .nav-links {
+    display: flex;
+  }
+}
+
+@media (max-width: 1039px) {
+  .brand-logo {
+    margin-left: 1rem;
+  }
+}
+
+.nav-link {
+  font-size: 0.865rem;
+  font-weight: 700;
+  color: #1E293B;
+  transition: all var(--transition-fast);
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-full);
+  white-space: nowrap;
+  text-decoration: none;
+  display: block;
+}
+
+.nav-link:hover {
+  color: var(--toyota-red);
+  background-color: rgba(255, 255, 255, 0.9);
+}
+
+.nav-link.active {
+  color: var(--toyota-red);
+  background-color: var(--color-white);
+  font-weight: 800;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.1);
+  border: 1px solid rgba(235, 10, 30, 0.18);
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-shrink: 0;
+}
+
+.nav-actions .btn-primary {
+  padding: 0.65rem 1.25rem;
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  box-shadow: 0 4px 14px rgba(235, 10, 30, 0.32);
+}
+
+.mobile-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  background: var(--color-bg-subtle);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.mobile-toggle:hover {
+  background-color: var(--toyota-red-light);
+  color: var(--toyota-red);
+  border-color: rgba(235, 10, 30, 0.3);
+}
+
+@media (min-width: 1040px) {
+  .mobile-toggle {
+    display: none;
+  }
+}
+
+/* Mobile Drawer Backdrop */
+.mobile-drawer-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  z-index: 1045;
+  opacity: 0;
+  visibility: hidden;
+  transition: all var(--transition-normal);
+}
+
+.mobile-drawer-backdrop.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Mobile Drawer Menu */
+.mobile-menu {
+  position: fixed;
+  top: 0;
+  right: -100%;
+  width: 88%;
+  max-width: 350px;
+  height: 100vh;
+  background-color: #FFFFFF;
+  z-index: 1050;
+  box-shadow: -10px 0 35px rgba(0, 0, 0, 0.2);
+  transition: right var(--transition-smooth);
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem 1.25rem;
+  overflow-y: auto;
+}
+
+.mobile-menu.active {
+  right: 0;
+}
+
+.mobile-menu-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.mobile-nav-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-bottom: 1rem;
+}
+
+.mobile-nav-link {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 0.85rem;
+  border-radius: var(--radius-md);
+  transition: all var(--transition-fast);
+  text-decoration: none;
+}
+
+.mobile-nav-link svg {
+  color: var(--text-muted);
+  transition: transform var(--transition-fast), color var(--transition-fast);
+}
+
+.mobile-nav-link:hover, .mobile-nav-link:active {
+  background-color: var(--toyota-red-light);
+  color: var(--toyota-red);
+}
+
+.mobile-nav-link:hover svg, .mobile-nav-link:active svg {
+  color: var(--toyota-red);
+  transform: translateX(3px);
+}
+
+/* --------------------------------------------------------------------------
+   2. HERO SECTION ("Bright Automotive Experience")
+   -------------------------------------------------------------------------- */
+.hero-section {
+  padding-top: 7.25rem;
+  padding-bottom: 5rem;
+  background: radial-gradient(circle at 80% 40%, rgba(235, 10, 30, 0.04) 0%, transparent 60%),
+              radial-gradient(circle at 10% 20%, rgba(241, 245, 249, 0.8) 0%, transparent 50%),
+              var(--color-white);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: center;
+  gap: 3.5rem;
+}
+
+@media (min-width: 992px) {
+  .hero-grid {
+    grid-template-columns: 1.05fr 1.2fr;
+    gap: 3rem;
+  }
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+}
+
+.hero-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.45rem 1.15rem;
+  background-color: var(--color-white);
+  border: 1px solid rgba(235, 10, 30, 0.15);
+  border-radius: var(--radius-full);
+  box-shadow: 0 4px 14px rgba(235, 10, 30, 0.08);
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--toyota-red);
+  margin-bottom: 1.5rem;
+}
+
+.hero-title {
+  font-size: 2.75rem;
+  font-weight: 900;
+  color: var(--text-primary);
+  line-height: 1.15;
+  margin-bottom: 1.35rem;
+  letter-spacing: -0.03em;
+}
+
+.hero-title span.red-text {
+  color: var(--toyota-red);
+}
+
+.hero-description {
+  font-size: 1.125rem;
+  color: var(--text-secondary);
+  line-height: 1.7;
+  margin-bottom: 2rem;
+  max-width: 540px;
+}
+
+.hero-cta-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 2.5rem;
+}
+
+.hero-trust-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.75rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.trust-item {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.trust-item svg {
+  color: var(--toyota-red);
+  flex-shrink: 0;
+}
+
+/* Hero Visual & Glowing Ambient */
+.hero-visual {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.hero-glow-bg {
+  position: absolute;
+  width: 85%;
+  height: 80%;
+  background: radial-gradient(ellipse at center, rgba(235, 10, 30, 0.12) 0%, rgba(235, 10, 30, 0.02) 60%, transparent 80%);
+  filter: blur(50px);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.hero-image-wrap {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  box-shadow: var(--shadow-xl);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  transition: transform var(--transition-smooth);
+}
+
+.hero-image-wrap:hover {
+  transform: scale(1.015);
+}
+
+.hero-car-img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Floating Badges on Hero */
+.floating-badge {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.12);
+  border-radius: var(--radius-lg);
+  padding: 0.85rem 1.15rem;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  animation: float 4s ease-in-out infinite;
+}
+
+.floating-badge-top {
+  top: 6%;
+  right: -2%;
+}
+
+.floating-badge-bottom {
+  bottom: 6%;
+  left: -2%;
+  animation-delay: 2s;
+}
+
+.badge-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-md);
+  background: var(--toyota-red-light);
+  color: var(--toyota-red);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.badge-text-title {
+  font-size: 0.8125rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.badge-text-sub {
+  font-size: 0.725rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 767px) {
+  .floating-badge {
+    display: none;
+  }
+  .hero-title {
+    font-size: 2.25rem;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   3. VEHICLE CATALOG SECTION ("Pilih Toyota Favoritmu")
+   -------------------------------------------------------------------------- */
+.catalog-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin-bottom: 3rem;
+}
+
+@media (min-width: 768px) {
+  .catalog-controls {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.filter-pill {
+  padding: 0.6rem 1.25rem;
+  border-radius: var(--radius-full);
+  background-color: var(--color-white);
+  border: 1.5px solid var(--color-border);
+  color: var(--text-secondary);
+  font-weight: 700;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.filter-pill:hover {
+  border-color: var(--toyota-red);
+  color: var(--toyota-red);
+}
+
+.filter-pill.active {
+  background-color: var(--toyota-red);
+  border-color: var(--toyota-red);
+  color: var(--color-white);
+  box-shadow: 0 4px 14px rgba(235, 10, 30, 0.25);
+}
+
+.catalog-search-wrap {
+  position: relative;
+  min-width: 260px;
+}
+
+.catalog-search-input {
+  width: 100%;
+  padding: 0.65rem 1rem 0.65rem 2.6rem;
+  border-radius: var(--radius-full);
+  border: 1.5px solid var(--color-border);
+  outline: none;
+  background-color: var(--color-white);
+  font-size: 0.875rem;
+  transition: border-color var(--transition-fast);
+}
+
+.catalog-search-input:focus {
+  border-color: var(--toyota-red);
+  box-shadow: 0 0 0 3px var(--toyota-red-light);
+}
+
+.search-icon-svg {
+  position: absolute;
+  left: 0.95rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+/* Vehicle Cards Grid */
+.catalog-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+@media (max-width: 1023px) {
+  .catalog-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem;
+  }
+}
+
+@media (max-width: 639px) {
+  .catalog-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+  }
+}
+
+.car-card {
+  background-color: var(--color-white);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border);
+  box-shadow: 0 4px 16px -2px rgba(15, 23, 42, 0.05);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: all var(--transition-normal);
+  position: relative;
+}
+
+.car-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-xl);
+  border-color: rgba(235, 10, 30, 0.3);
+}
+
+.car-card-image-wrap {
+  position: relative;
+  background: radial-gradient(circle at center, #FDFCFA 0%, #F3F1EE 100%);
+  padding: 1.25rem 1rem 0.5rem 1rem;
+  overflow: hidden;
+  height: 165px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.car-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform var(--transition-smooth);
+}
+
+.car-card:hover .car-img {
+  transform: scale(1.05);
+}
+
+.car-badge-group {
+  position: absolute;
+  top: 0.65rem;
+  left: 0.65rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.car-badge-group .badge-tag,
+.car-badge-group .hybrid-tag {
+  position: static;
+}
+
+.badge-tag {
+  background-color: rgba(15, 23, 42, 0.85);
+  backdrop-filter: blur(8px);
+  color: var(--color-white);
+  font-size: 0.65rem;
+  font-weight: 700;
+  padding: 0.2rem 0.55rem;
+  border-radius: var(--radius-full);
+  letter-spacing: 0.02em;
+  width: fit-content;
+}
+
+.hybrid-tag {
+  background: linear-gradient(135deg, #0284C7 0%, #0369A1 100%);
+  color: var(--color-white);
+  font-size: 0.625rem;
+  font-weight: 800;
+  padding: 0.18rem 0.5rem;
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  width: fit-content;
+}
+
+.pulse-dot {
+  width: 6px;
+  height: 6px;
+  background-color: #38BDF8;
+  border-radius: 50%;
+  box-shadow: 0 0 8px #38BDF8;
+  animation: blink 1.5s infinite;
+}
+
+.car-top-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem;
+  margin-bottom: 0.25rem;
+}
+
+.card-colors-preview {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  flex-shrink: 0;
+}
+
+.card-color-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1.5px solid #FFFFFF;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+  padding: 0;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  flex-shrink: 0;
+}
+
+.card-color-dot:hover {
+  transform: scale(1.25);
+}
+
+.card-color-dot.active {
+  box-shadow: 0 0 0 1.8px var(--toyota-red);
+  transform: scale(1.15);
+}
+
+.card-colors-more {
+  font-size: 0.625rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 0 1px;
+}
+
+.card-quick-share {
+  position: absolute;
+  top: 0.65rem;
+  right: 0.65rem;
+  background-color: #FFFFFF;
+  color: #15803D;
+  border: 1.5px solid #BBF7D0;
+  font-size: 0.6875rem;
+  font-weight: 800;
+  padding: 0.25rem 0.55rem;
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  cursor: pointer;
+  z-index: 6;
+  transition: all var(--transition-fast);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.card-quick-share:hover {
+  background-color: #25D366;
+  color: #FFFFFF;
+  border-color: #25D366;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(37, 211, 102, 0.35);
+}
+
+.car-card-body {
+  padding: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.car-category-label {
+  font-size: 0.6875rem;
+  font-weight: 800;
+  color: var(--toyota-red);
+  letter-spacing: 0.08em;
+  margin-bottom: 0.25rem;
+}
+
+.car-name {
+  font-size: 1.125rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-bottom: 0.3rem;
+  line-height: 1.3;
+}
+
+.car-tagline {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  margin-bottom: 0.75rem;
+  min-height: 2.1rem;
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.car-specs-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.85rem;
+  flex-wrap: wrap;
+}
+
+.spec-pill {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  background-color: var(--color-bg-subtle);
+  padding: 0.25rem 0.55rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.car-price-box {
+  background-color: var(--color-bg-light);
+  border: 1px solid var(--color-border);
+  padding: 0.75rem 0.9rem;
+  border-radius: var(--radius-md);
+  margin-bottom: 0.85rem;
+  margin-top: auto;
+}
+
+.price-label {
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.price-val {
+  font-size: 1.125rem;
+  font-weight: 900;
+  color: var(--text-primary);
+  line-height: 1.25;
+}
+
+.dp-val {
+  font-size: 0.75rem;
+  color: var(--toyota-red);
+  font-weight: 700;
+  margin-top: 0.15rem;
+}
+
+.car-card-actions {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 0.5rem;
+}
+
+@media (max-width: 639px) {
+  .car-card {
+    border-radius: var(--radius-md);
+  }
+
+  .car-card-image-wrap {
+    height: 125px;
+    padding: 0.65rem 0.5rem 0.25rem 0.5rem;
+  }
+
+  .car-badge-group {
+    top: 0.4rem;
+    left: 0.4rem;
+    gap: 0.2rem;
+  }
+
+  .badge-tag {
+    font-size: 0.55rem;
+    padding: 0.12rem 0.35rem;
+  }
+
+  .hybrid-tag {
+    font-size: 0.52rem;
+    padding: 0.1rem 0.3rem;
+  }
+
+  .card-quick-share {
+    padding: 0.25rem;
+    width: 26px;
+    height: 26px;
+    top: 0.4rem;
+    right: 0.4rem;
+    justify-content: center;
+    border-radius: 50%;
+  }
+
+  .card-quick-share span {
+    display: none;
+  }
+
+  .car-card-body {
+    padding: 0.7rem 0.6rem;
+  }
+
+  .car-category-label {
+    font-size: 0.58rem;
+    margin-bottom: 0;
+  }
+
+  .car-name {
+    font-size: 0.9rem;
+    line-height: 1.25;
+    margin-bottom: 0.25rem;
+    min-height: 2.25rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .car-tagline {
+    display: none;
+  }
+
+  .car-specs-row {
+    gap: 0.25rem;
+    margin-bottom: 0.45rem;
+    flex-wrap: wrap;
+  }
+
+  .spec-pill {
+    padding: 0.12rem 0.3rem;
+    font-size: 0.6rem;
+    gap: 0.2rem;
+  }
+
+  .spec-pill svg {
+    width: 10px;
+    height: 10px;
+  }
+
+  .car-price-box {
+    padding: 0.45rem 0.5rem;
+    margin-bottom: 0.55rem;
+    border-radius: 8px;
+  }
+
+  .price-label {
+    font-size: 0.52rem;
+  }
+
+  .price-val {
+    font-size: 0.95rem;
+    font-weight: 800;
+  }
+
+  .dp-val {
+    font-size: 0.65rem;
+  }
+
+  .car-card-actions {
+    display: flex !important;
+    gap: 0.35rem;
+    align-items: center;
+  }
+
+  .car-card-actions .btn-detail {
+    flex: 1;
+    padding: 0.45rem 0.4rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    border-radius: 8px;
+    text-align: center;
+    white-space: nowrap;
+    border: 1.5px solid var(--color-border);
+    background: #FFFFFF;
+    color: var(--text-primary);
+  }
+
+  .car-card-actions .btn-detail:hover {
+    border-color: var(--toyota-red);
+    color: var(--toyota-red);
+  }
+
+  .car-card-actions .btn-wa {
+    flex: 0 0 34px;
+    width: 34px;
+    height: 34px;
+    min-width: 34px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    background: #25D366;
+    color: #FFFFFF;
+  }
+
+  .car-card-actions .btn-wa .btn-wa-text {
+    display: none;
+  }
+}
+
+/* Empty search state */
+.empty-state {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 4rem 1rem;
+  background-color: var(--color-white);
+  border-radius: var(--radius-xl);
+  border: 1px dashed var(--color-border);
+}
+
+.empty-state h3 {
+  margin-top: 1rem;
+  margin-bottom: 0.5rem;
+  font-size: 1.25rem;
+}
+
+/* --------------------------------------------------------------------------
+   4. FEATURED SPOTLIGHT SECTION
+   -------------------------------------------------------------------------- */
+.featured-box {
+  background-color: var(--color-white);
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  padding: 3rem;
+  position: relative;
+}
+
+.featured-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 3rem;
+  align-items: center;
+}
+
+@media (min-width: 992px) {
+  .featured-grid {
+    grid-template-columns: 1.15fr 1fr;
+  }
+}
+
+.featured-image-wrap {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+}
+
+.featured-image-wrap img {
+  width: 100%;
+  height: auto;
+  transition: transform var(--transition-smooth);
+}
+
+.featured-image-wrap:hover img {
+  transform: scale(1.03);
+}
+
+.featured-content {
+  display: flex;
+  flex-direction: column;
+}
+
+.featured-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background-color: var(--toyota-red);
+  color: var(--color-white);
+  font-size: 0.775rem;
+  font-weight: 800;
+  padding: 0.35rem 0.85rem;
+  border-radius: var(--radius-full);
+  margin-bottom: 1rem;
+  align-self: flex-start;
+}
+
+.featured-title {
+  font-size: 2.25rem;
+  font-weight: 900;
+  margin-bottom: 0.5rem;
+}
+
+.featured-tagline {
+  font-size: 1.1rem;
+  color: var(--toyota-red);
+  font-weight: 700;
+  margin-bottom: 1.75rem;
+}
+
+.featured-specs-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;
+  margin-bottom: 2rem;
+}
+
+.f-spec-card {
+  background-color: var(--color-bg-light);
+  border: 1px solid var(--color-border);
+  padding: 1rem;
+  border-radius: var(--radius-md);
+}
+
+.f-spec-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  margin-bottom: 0.25rem;
+}
+
+.f-spec-value {
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.featured-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+/* --------------------------------------------------------------------------
+   5. INTERACTIVE CAR STUDIO & COLOR VISUALIZER
+   -------------------------------------------------------------------------- */
+.studio-box {
+  background-color: var(--color-white);
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-xl);
+  padding: 2.5rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.studio-tabs {
+  display: flex;
+  overflow-x: auto;
+  gap: 0.6rem;
+  padding-bottom: 1.25rem;
+  margin-bottom: 2rem;
+  border-bottom: 1px solid var(--color-border);
+  scrollbar-width: thin;
+}
+
+.studio-tab {
+  padding: 0.65rem 1.4rem;
+  border-radius: var(--radius-full);
+  background-color: var(--color-bg-subtle);
+  border: 1.5px solid transparent;
+  color: var(--text-secondary);
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all var(--transition-fast);
+}
+
+.studio-tab.active {
+  background-color: var(--color-white);
+  border-color: var(--toyota-red);
+  color: var(--toyota-red);
+  box-shadow: 0 4px 12px rgba(235, 10, 30, 0.15);
+}
+
+.studio-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 3rem;
+  align-items: center;
+  min-width: 0;
+  width: 100%;
+}
+
+@media (min-width: 992px) {
+  .studio-grid {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  }
+}
+
+.studio-preview {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at center, #FDFCFA 0%, #F5F3F0 80%);
+  border-radius: var(--radius-lg);
+  padding: 2rem 1.5rem;
+  border: 1px solid var(--color-border);
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.studio-view-toggle {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+  width: 100%;
+  max-width: 320px;
+}
+
+.studio-view-toggle .btn {
+  flex: 1;
+  padding: 0.45rem 1rem;
+  font-size: 0.8125rem;
+  text-align: center;
+  justify-content: center;
+  white-space: nowrap;
+}
+
+#studioExtContainer,
+#studioIntContainer {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+}
+
+.studio-car-img {
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  max-height: 380px;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.studio-car-img.fade-out {
+  opacity: 0;
+  transform: scale(0.96);
+}
+
+.studio-car-img.fade-in {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.studio-color-picker-wrap {
+  margin-top: 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.studio-color-name {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.studio-swatches {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.color-swatch {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 2px solid var(--color-white);
+  box-shadow: 0 0 0 1.5px var(--color-border), 0 2px 6px rgba(0,0,0,0.15);
+  cursor: pointer;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.color-swatch:hover {
+  transform: scale(1.18);
+}
+
+.color-swatch.active {
+  transform: scale(1.22);
+  box-shadow: 0 0 0 2.5px var(--toyota-red), 0 4px 10px rgba(235, 10, 30, 0.3);
+}
+
+.studio-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.studio-car-name {
+  font-size: 2rem;
+  font-weight: 900;
+  margin-bottom: 0.3rem;
+}
+
+.studio-car-tagline {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  margin-bottom: 1.25rem;
+}
+
+.studio-price-tag {
+  display: inline-block;
+  font-size: 1.75rem;
+  font-weight: 900;
+  color: var(--toyota-red);
+  margin-bottom: 1.75rem;
+}
+
+.studio-specs-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  margin-bottom: 1.75rem;
+}
+
+.studio-spec-item {
+  background-color: var(--color-bg-light);
+  border: 1px solid var(--color-border);
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius-md);
+}
+
+.studio-spec-label {
+  font-size: 0.725rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.studio-spec-val {
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-top: 0.2rem;
+}
+
+.studio-highlights-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin-bottom: 2rem;
+}
+
+.studio-highlights-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.check-icon {
+  width: 18px;
+  height: 18px;
+  color: var(--toyota-red);
+  flex-shrink: 0;
+}
+
+.studio-actions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0.75rem;
+  margin-top: 1rem;
+  width: 100%;
+}
+
+.studio-action-btn {
+  width: 100%;
+  padding: 0.85rem 1.25rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+/* --------------------------------------------------------------------------
+   6. PROMO SECTION
+   -------------------------------------------------------------------------- */
+.promo-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+}
+
+@media (min-width: 768px) {
+  .promo-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.promo-card {
+  background-color: var(--color-white);
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-sm);
+  padding: 2.25rem;
+  display: flex;
+  flex-direction: column;
+  transition: all var(--transition-normal);
+  position: relative;
+  overflow: hidden;
+}
+
+.promo-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #EB0A1E 0%, #FF6B7A 100%);
+}
+
+.promo-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-xl);
+  border-color: rgba(235, 10, 30, 0.3);
+}
+
+.promo-badge-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.25rem;
+}
+
+.promo-badge {
+  color: var(--color-white);
+  font-size: 0.725rem;
+  font-weight: 800;
+  padding: 0.35rem 0.8rem;
+  border-radius: var(--radius-full);
+  letter-spacing: 0.04em;
+}
+
+.promo-expiry {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.775rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.promo-title {
+  font-size: 1.5rem;
+  font-weight: 900;
+  margin-bottom: 0.25rem;
+}
+
+.promo-subtitle {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--toyota-red);
+  margin-bottom: 1rem;
+}
+
+.promo-desc {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
+}
+
+.promo-perks {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  margin-bottom: 2rem;
+}
+
+.promo-perks li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.promo-perks svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  margin-top: 0.2rem;
+}
+
+.promo-btn {
+  margin-top: auto;
+}
+
+/* --------------------------------------------------------------------------
+   7. REASONS / KENAPA TUNAS TOYOTA?
+   -------------------------------------------------------------------------- */
+.reasons-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.75rem;
+}
+
+@media (min-width: 640px) {
+  .reasons-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .reasons-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.reason-card {
+  background-color: var(--color-white);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border);
+  padding: 2rem;
+  box-shadow: var(--shadow-sm);
+  transition: all var(--transition-normal);
+}
+
+.reason-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-lg);
+  border-color: rgba(235, 10, 30, 0.25);
+}
+
+.reason-icon-wrap {
+  width: 52px;
+  height: 52px;
+  border-radius: var(--radius-md);
+  background-color: var(--toyota-red-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.25rem;
+}
+
+.reason-icon-wrap svg {
+  width: 26px;
+  height: 26px;
+}
+
+.reason-title {
+  font-size: 1.15rem;
+  font-weight: 800;
+  margin-bottom: 0.6rem;
+}
+
+.reason-desc {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+/* --------------------------------------------------------------------------
+   8. REAL-TIME CREDIT CALCULATOR
+   -------------------------------------------------------------------------- */
+.calculator-box {
+  background: var(--color-white);
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-xl);
+  padding: 2.5rem;
+}
+
+.calculator-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 3rem;
+}
+
+@media (min-width: 992px) {
+  .calculator-grid {
+    grid-template-columns: 1.15fr 1fr;
+  }
+}
+
+.calc-inputs {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.form-label {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.form-select, .form-input {
+  width: 100%;
+  padding: 0.85rem 1.15rem;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--color-border);
+  background-color: var(--color-white);
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--text-primary);
+  outline: none;
+  transition: border-color var(--transition-fast);
+}
+
+.form-select:focus, .form-input:focus {
+  border-color: var(--toyota-red);
+  box-shadow: 0 0 0 3px var(--toyota-red-light);
+}
+
+/* Custom Range Slider */
+.range-slider-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.custom-range {
+  -webkit-appearance: none;
+  width: 100%;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--color-bg-subtle);
+  outline: none;
+}
+
+.custom-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--toyota-red);
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(235, 10, 30, 0.4);
+  border: 2px solid var(--color-white);
+  transition: transform var(--transition-fast);
+}
+
+.custom-range::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
+
+.range-marks {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+/* Tenor Buttons */
+.tenor-pills {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.65rem;
+}
+
+@media (min-width: 480px) {
+  .tenor-pills {
+    grid-template-columns: repeat(6, 1fr);
+  }
+}
+
+.tenor-btn {
+  padding: 0.65rem 0.25rem;
+  text-align: center;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--color-border);
+  background-color: var(--color-white);
+  font-weight: 700;
+  font-size: 0.8125rem;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.tenor-btn:hover {
+  border-color: var(--toyota-red);
+  color: var(--toyota-red);
+}
+
+.tenor-btn.active {
+  background-color: var(--toyota-red);
+  border-color: var(--toyota-red);
+  color: var(--color-white);
+  box-shadow: 0 4px 10px rgba(235, 10, 30, 0.25);
+}
+
+/* Calculator Output Panel */
+.calc-results {
+  background: linear-gradient(145deg, #0F172A 0%, #1E293B 100%);
+  border-radius: var(--radius-lg);
+  padding: 2.25rem;
+  color: var(--color-white);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: var(--shadow-xl);
+  position: relative;
+  overflow: hidden;
+}
+
+.calc-results::before {
+  content: '';
+  position: absolute;
+  top: -50px;
+  right: -50px;
+  width: 150px;
+  height: 150px;
+  background: radial-gradient(circle, rgba(235, 10, 30, 0.3) 0%, transparent 70%);
+  border-radius: 50%;
+}
+
+.calc-result-header {
+  margin-bottom: 1.5rem;
+}
+
+.calc-result-title {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #94A3B8;
+}
+
+.calc-monthly-box {
+  margin-bottom: 2rem;
+}
+
+.calc-monthly-label {
+  font-size: 0.9rem;
+  color: #CBD5E1;
+  margin-bottom: 0.35rem;
+}
+
+.calc-monthly-val {
+  font-size: 2.25rem;
+  font-weight: 900;
+  color: #FFFFFF;
+  letter-spacing: -0.02em;
+  transition: transform 0.2s ease;
+}
+
+.calc-pop {
+  animation: popScale 0.3s ease;
+}
+
+.calc-breakdown-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  padding: 1.25rem 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  margin-bottom: 1.5rem;
+}
+
+.calc-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.875rem;
+  gap: 0.5rem;
+}
+
+.calc-row-label {
+  color: #94A3B8;
+  font-weight: 500;
+}
+
+.calc-row-val {
+  font-weight: 800;
+  color: #FFFFFF;
+  text-align: right;
+  font-size: 0.925rem;
+}
+
+.calc-included-badge {
+  color: #34D399;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  background: rgba(52, 211, 153, 0.12);
+  padding: 0.2rem 0.55rem;
+  border-radius: var(--radius-full);
+  border: 1px solid rgba(52, 211, 153, 0.25);
+}
+
+.calc-actions-wrap {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.calc-apply-btn {
+  padding: 0.95rem 1.35rem;
+  font-size: 0.95rem;
+  font-weight: 800;
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  box-shadow: 0 4px 18px rgba(37, 211, 102, 0.35);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  white-space: normal;
+  text-align: center;
+}
+
+.calc-apply-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 24px rgba(37, 211, 102, 0.5);
+}
+
+.calc-share-btn {
+  margin-top: 0.75rem;
+  padding: 0.75rem 1.25rem;
+  border-radius: var(--radius-full);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #FFFFFF;
+  background: rgba(255, 255, 255, 0.07);
+  font-size: 0.875rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  transition: all 0.2s ease;
+}
+
+.calc-share-btn:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.4);
+  color: #FFFFFF;
+}
+
+.calc-note {
+  font-size: 0.75rem;
+  color: #94A3B8;
+  margin-top: 0.85rem;
+  text-align: center;
+  line-height: 1.45;
+}
+
+/* --------------------------------------------------------------------------
+   9. SALES CONSULTANT SECTION
+   -------------------------------------------------------------------------- */
+.consultants-grid {
+  display: flex;
+  justify-content: center;
+  max-width: 680px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.consultant-card {
+  background-color: var(--color-white);
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--color-border);
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+  padding: 2.75rem 2.25rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  transition: all var(--transition-normal);
+  width: 100%;
+  position: relative;
+}
+
+.consultant-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-xl);
+  border-color: rgba(235, 10, 30, 0.3);
+}
+
+.consultant-photo-wrap {
+  position: relative;
+  width: 160px;
+  height: 160px;
+  margin: 0 auto 1.5rem;
+  border-radius: 50%;
+  padding: 4px;
+  background: linear-gradient(135deg, rgba(235, 10, 30, 0.4), rgba(255, 255, 255, 0.9), rgba(235, 10, 30, 0.2));
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.12);
+}
+
+.consultant-img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center 20%;
+  border: 3px solid var(--color-white);
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
+  background-color: #F8FAFC;
+  display: block;
+}
+
+.consultant-badge {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: var(--toyota-red);
+  color: var(--color-white);
+  font-size: 0.6875rem;
+  font-weight: 800;
+  padding: 0.25rem 0.75rem;
+  border-radius: var(--radius-full);
+  white-space: nowrap;
+  box-shadow: 0 2px 6px rgba(235, 10, 30, 0.3);
+}
+
+.consultant-name {
+  font-size: 1.35rem;
+  font-weight: 800;
+  margin-bottom: 0.2rem;
+}
+
+.consultant-role {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 0.75rem;
+}
+
+.consultant-specialty {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background-color: var(--toyota-red-light);
+  color: var(--toyota-red);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  padding: 0.35rem 0.85rem;
+  border-radius: var(--radius-full);
+  margin-bottom: 1.25rem;
+}
+
+.consultant-quote {
+  font-size: 0.875rem;
+  font-style: italic;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin-bottom: 1.75rem;
+}
+
+.consultant-contact-box {
+  width: 100%;
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.consultant-phone-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: #F8FAFC;
+  border: 1.5px solid #E2E8F0;
+  padding: 0.45rem 1.15rem;
+  border-radius: var(--radius-full);
+  font-size: 0.85rem;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+}
+
+.phone-label {
+  color: var(--text-muted);
+  font-weight: 600;
+  font-size: 0.8rem;
+}
+
+.phone-link {
+  color: var(--toyota-black);
+  font-weight: 800;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  transition: color var(--transition-fast);
+}
+
+.phone-link:hover {
+  color: var(--toyota-red);
+}
+
+.phone-link svg {
+  color: var(--toyota-red);
+}
+
+.consultant-actions {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.consultant-btn-wa {
+  padding: 0.85rem 1.25rem;
+  font-size: 0.925rem;
+  font-weight: 800;
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  box-shadow: 0 4px 14px rgba(37, 211, 102, 0.3);
+}
+
+.consultant-btn-wa:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(37, 211, 102, 0.45);
+}
+
+.btn-outline-call {
+  background-color: var(--color-white);
+  border: 1.5px solid #CBD5E1;
+  color: #1E293B;
+  padding: 0.75rem 1.25rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  transition: all var(--transition-fast);
+}
+
+.btn-outline-call:hover {
+  border-color: var(--toyota-red);
+  color: var(--toyota-red);
+  background-color: var(--toyota-red-light);
+  transform: translateY(-2px);
+}
+
+/* --------------------------------------------------------------------------
+   10. AUTO-SCROLLING PHOTO TESTIMONIALS & DELIVERY GALLERY
+   -------------------------------------------------------------------------- */
+.testimo-wrapper {
+  position: relative;
+  overflow: hidden;
+  padding: 0.5rem 0 1.5rem 0;
+  width: 100%;
+}
+
+.photo-marquee-container {
+  display: flex;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  width: 100%;
+  position: relative;
+  padding: 1rem 0;
+  cursor: grab;
+  mask-image: linear-gradient(to right, transparent 0%, black 4%, black 96%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 4%, black 96%, transparent 100%);
+}
+
+.photo-marquee-container::-webkit-scrollbar {
+  display: none;
+}
+
+.photo-marquee-track {
+  display: flex;
+  gap: 1.5rem;
+  width: max-content;
+  animation: photoMarquee 55s linear infinite;
+  will-change: transform;
+}
+
+.photo-marquee-track:hover,
+.photo-marquee-container.is-paused .photo-marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes photoMarquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.delivery-photo-card {
+  flex: 0 0 260px;
+  width: 260px;
+  height: 380px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 8px 24px -4px rgba(15, 23, 42, 0.10), 0 2px 6px rgba(15, 23, 42, 0.04);
+  border: 1.5px solid var(--color-border);
+  background-color: var(--color-bg-subtle);
+  cursor: pointer;
+  transition: transform var(--transition-normal), box-shadow var(--transition-normal), border-color var(--transition-normal);
+  user-select: none;
+}
+
+.delivery-photo-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 20px 40px -6px rgba(235, 10, 30, 0.22), 0 8px 16px rgba(15, 23, 42, 0.08);
+  border-color: var(--toyota-red);
+}
+
+.delivery-photo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform var(--transition-smooth);
+}
+
+.delivery-photo-card:hover .delivery-photo-img {
+  transform: scale(1.05);
+}
+
+.delivery-photo-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 3rem 1rem 1rem 1rem;
+  background: linear-gradient(to top, rgba(15, 23, 42, 0.88) 0%, rgba(15, 23, 42, 0.45) 50%, transparent 100%);
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.delivery-verified-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background-color: #10B981;
+  color: #FFFFFF;
+  font-size: 0.725rem;
+  font-weight: 800;
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--radius-full);
+  letter-spacing: 0.02em;
+  align-self: flex-start;
+  box-shadow: 0 2px 8px rgba(16, 185, 129, 0.4);
+}
+
+.delivery-verified-badge svg {
+  width: 12px;
+  height: 12px;
+}
+
+.delivery-meta-title {
+  color: #FFFFFF;
+  font-size: 0.875rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+}
+
+.delivery-meta-sub {
+  color: #CBD5E1;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.delivery-zoom-badge {
+  position: absolute;
+  top: 0.85rem;
+  right: 0.85rem;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(15, 23, 42, 0.65);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: scale(0.8);
+  transition: all var(--transition-fast);
+  z-index: 2;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  pointer-events: none;
+}
+
+.delivery-photo-card:hover .delivery-zoom-badge {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.gallery-nav-bar {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1.25rem;
+  margin-top: 1.75rem;
+  width: 100%;
+}
+
+.carousel-arrow {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background-color: var(--color-white);
+  border: 1.5px solid #CBD5E1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #1E293B;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+  transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+  -webkit-tap-highlight-color: transparent;
+  outline: none;
+}
+
+.carousel-arrow svg {
+  transition: transform 0.2s ease;
+}
+
+.carousel-arrow:hover {
+  background-color: var(--toyota-red);
+  border-color: var(--toyota-red);
+  color: #FFFFFF;
+  transform: translateY(-2px) scale(1.06);
+  box-shadow: 0 8px 20px rgba(235, 10, 30, 0.35);
+}
+
+.carousel-arrow:active {
+  transform: scale(0.92);
+}
+
+.carousel-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1.15rem;
+  background-color: #F8FAFC;
+  border: 1.5px solid #E2E8F0;
+  border-radius: var(--radius-full);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: #475569;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+}
+
+.carousel-status-pill svg {
+  color: var(--toyota-red);
+}
+
+.marquee-pause-hint {
+  font-size: 0.775rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  margin-top: 0.85rem;
+  text-align: center;
+}
+
+@media (max-width: 768px) {
+  .gallery-nav-bar {
+    gap: 0.85rem;
+    margin-top: 1.25rem;
+  }
+
+  .carousel-arrow {
+    width: 44px;
+    height: 44px;
+  }
+
+  .carousel-status-pill {
+    padding: 0.4rem 0.95rem;
+    font-size: 0.775rem;
+  }
+
+  .marquee-pause-hint {
+    font-size: 0.725rem;
+    padding: 0 1rem;
+    line-height: 1.4;
+  }
+}
+
+@media (max-width: 768px) {
+  .delivery-photo-card {
+    flex: 0 0 215px;
+    width: 215px;
+    height: 315px;
+  }
+}
+
+/* Delivery Photo Lightbox Modal */
+.lightbox-modal-card {
+  max-width: 680px;
+  width: 100%;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  background-color: var(--color-white);
+  box-shadow: 0 25px 60px -15px rgba(15, 23, 42, 0.4);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.lightbox-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-bg-subtle);
+}
+
+.lightbox-modal-media {
+  background: #0F172A;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-height: 65vh;
+  overflow: hidden;
+}
+
+.lightbox-modal-media img {
+  max-width: 100%;
+  max-height: 65vh;
+  object-fit: contain;
+  display: block;
+}
+
+.lightbox-modal-footer {
+  padding: 1.25rem 1.5rem;
+  background: var(--color-white);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+/* --------------------------------------------------------------------------
+   11. FAQ ACCORDION
+   -------------------------------------------------------------------------- */
+.faq-container {
+  max-width: 800px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.faq-item {
+  background-color: var(--color-white);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border);
+  overflow: hidden;
+  transition: border-color var(--transition-fast);
+}
+
+.faq-item.active {
+  border-color: rgba(235, 10, 30, 0.35);
+  box-shadow: var(--shadow-md);
+}
+
+.faq-question {
+  width: 100%;
+  padding: 1.35rem 1.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: none;
+  border: none;
+  font-weight: 800;
+  font-size: 1.05rem;
+  color: var(--text-primary);
+  text-align: left;
+  cursor: pointer;
+  gap: 1rem;
+}
+
+.faq-question:hover {
+  color: var(--toyota-red);
+}
+
+.faq-icon {
+  transition: transform var(--transition-normal);
+  color: var(--toyota-red);
+  flex-shrink: 0;
+}
+
+.faq-item.active .faq-icon {
+  transform: rotate(180deg);
+}
+
+.faq-answer {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.35s cubic-bezier(0.16, 1, 0.3, 1), padding 0.3s ease;
+  padding: 0 1.75rem;
+}
+
+.faq-item.active .faq-answer {
+  max-height: 300px;
+  padding-bottom: 1.5rem;
+}
+
+.faq-answer p {
+  font-size: 0.925rem;
+  line-height: 1.7;
+  color: var(--text-secondary);
+}
+
+/* --------------------------------------------------------------------------
+   12. BIG HERO CTA SECTION
+   -------------------------------------------------------------------------- */
+.big-cta-section {
+  background: radial-gradient(circle at center, rgba(235, 10, 30, 0.08) 0%, transparent 70%),
+              linear-gradient(180deg, #FAFAF8 0%, #F5F3F0 100%);
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.big-cta-box {
+  background: var(--color-white);
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-xl);
+  padding: 4rem 2.5rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.big-cta-box::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: linear-gradient(90deg, #EB0A1E 0%, #FF2A3A 100%);
+}
+
+.cta-tagline {
+  font-size: 0.8125rem;
+  font-weight: 800;
+  color: var(--toyota-red);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 0.75rem;
+}
+
+.cta-heading {
+  font-size: 2.5rem;
+  font-weight: 900;
+  margin-bottom: 1rem;
+}
+
+@media (min-width: 768px) {
+  .cta-heading {
+    font-size: 3rem;
+  }
+}
+
+.cta-subtext {
+  font-size: 1.125rem;
+  color: var(--text-secondary);
+  max-width: 650px;
+  margin: 0 auto 2.5rem auto;
+}
+
+.cta-btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.25rem;
+}
+
+/* --------------------------------------------------------------------------
+   13. SHOWROOM LOCATION & FOOTER
+   -------------------------------------------------------------------------- */
+.location-box {
+  background-color: var(--color-white);
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--color-border);
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+  margin-bottom: 4rem;
+}
+
+.location-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 992px) {
+  .location-grid {
+    grid-template-columns: 1fr 1.2fr;
+  }
+}
+
+.location-info {
+  padding: 3rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.location-title {
+  font-size: 1.75rem;
+  font-weight: 800;
+  margin-bottom: 1.25rem;
+}
+
+.location-items {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  margin-bottom: 2rem;
+}
+
+.loc-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+}
+
+.loc-item svg {
+  color: var(--toyota-red);
+  flex-shrink: 0;
+  margin-top: 0.2rem;
+}
+
+.location-map-wrap {
+  width: 100%;
+  min-height: 350px;
+  background-color: var(--color-bg-subtle);
+}
+
+.location-map-wrap iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  min-height: 350px;
+}
+
+.footer {
+  background-color: #070B19;
+  color: #E2E8F0;
+  padding: 5.5rem 0 2.5rem 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 3rem;
+  margin-bottom: 3.5rem;
+}
+
+@media (min-width: 640px) {
+  .footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .footer-grid {
+    grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
+  }
+}
+
+.footer-brand {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.footer-brand-title {
+  font-size: 1.5rem;
+  font-weight: 900;
+  color: #FFFFFF;
+  letter-spacing: 0.04em;
+}
+
+.footer-brand-title span {
+  color: var(--toyota-red);
+}
+
+.footer-brand-desc {
+  font-size: 0.925rem;
+  line-height: 1.7;
+  color: #CBD5E1;
+  max-width: 360px;
+}
+
+.footer-col-title {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #FFFFFF;
+  margin-bottom: 1.35rem;
+  position: relative;
+  display: inline-block;
+  padding-bottom: 0.45rem;
+  letter-spacing: 0.02em;
+}
+
+.footer-col-title::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 24px;
+  height: 3px;
+  background-color: var(--toyota-red);
+  border-radius: var(--radius-full);
+}
+
+.footer-links {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.footer-links a {
+  font-size: 0.925rem;
+  font-weight: 500;
+  color: #CBD5E1;
+  transition: all var(--transition-fast);
+  display: inline-flex;
+  align-items: center;
+}
+
+.footer-links a:hover {
+  color: #FFFFFF;
+  transform: translateX(4px);
+}
+
+.footer-socials {
+  display: flex;
+  gap: 0.85rem;
+  margin-top: 0.75rem;
+}
+
+.social-link {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #FFFFFF;
+  transition: all var(--transition-fast);
+}
+
+.social-link:hover {
+  background-color: var(--toyota-red);
+  border-color: var(--toyota-red);
+  transform: translateY(-3px);
+  box-shadow: 0 4px 12px rgba(235, 10, 30, 0.4);
+}
+
+.footer-bottom {
+  padding-top: 2rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.875rem;
+  color: #CBD5E1;
+}
+
+@media (min-width: 768px) {
+  .footer-bottom {
+    flex-direction: row;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   14. FLOATING WHATSAPP BUTTON & LIVE NOTIFICATION TOAST
+   -------------------------------------------------------------------------- */
+.floating-wa-btn {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  z-index: 999;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background-color: var(--whatsapp-color);
+  color: var(--color-white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 24px rgba(37, 211, 102, 0.4);
+  cursor: pointer;
+  transition: transform var(--transition-fast), background-color var(--transition-fast);
+  border: none;
+}
+
+.floating-wa-btn:hover {
+  transform: scale(1.1);
+  background-color: var(--whatsapp-hover);
+}
+
+.wa-pulse-ring {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 2px solid var(--whatsapp-color);
+  animation: waPulse 2s infinite;
+}
+
+.floating-wa-tooltip {
+  position: absolute;
+  right: 70px;
+  background-color: #0F172A;
+  color: #FFFFFF;
+  padding: 0.45rem 0.9rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.775rem;
+  font-weight: 700;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateX(10px);
+  transition: all var(--transition-fast);
+  pointer-events: none;
+}
+
+.floating-wa-btn:hover .floating-wa-tooltip {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* WhatsApp Quick Chat Modal */
+.wa-chat-popup {
+  position: fixed;
+  bottom: 6.5rem;
+  right: 2rem;
+  width: 320px;
+  background: var(--color-white);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-xl);
+  border: 1px solid var(--color-border);
+  z-index: 1000;
+  display: none;
+  flex-direction: column;
+  overflow: hidden;
+  animation: popScale 0.25s ease;
+}
+
+.wa-chat-popup.active {
+  display: flex;
+}
+
+.wa-popup-header {
+  background: linear-gradient(135deg, #128C7E 0%, #075E54 100%);
+  color: #FFFFFF;
+  padding: 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.wa-popup-title {
+  font-size: 0.95rem;
+  font-weight: 800;
+}
+
+.wa-popup-status {
+  font-size: 0.725rem;
+  color: #A7F3D0;
+}
+
+.wa-popup-close {
+  background: none;
+  border: none;
+  color: #FFFFFF;
+  cursor: pointer;
+}
+
+.wa-popup-body {
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.wa-chat-bubble {
+  background-color: #EDECEA;
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius-md);
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: var(--text-primary);
+}
+
+.wa-action-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.75rem 1rem;
+  background-color: var(--color-bg-light);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  text-decoration: none;
+  transition: all var(--transition-fast);
+}
+
+.wa-action-btn:hover {
+  background-color: var(--toyota-red-light);
+  border-color: var(--toyota-red);
+  color: var(--toyota-red);
+}
+
+/* Live Toast Notification */
+.live-toast {
+  position: fixed;
+  bottom: 2rem;
+  left: 2rem;
+  z-index: 998;
+  background: var(--color-white);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-xl);
+  padding: 0.85rem 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  max-width: 380px;
+  transform: translateY(100px);
+  opacity: 0;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.live-toast.show {
+  transform: translateY(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.toast-icon-wrap {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-color: var(--toyota-red-light);
+  color: var(--toyota-red);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.toast-text {
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  color: var(--text-primary);
+}
+
+/* --------------------------------------------------------------------------
+   15. MODALS (Vehicle Detail & Test Drive)
+   -------------------------------------------------------------------------- */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(15, 23, 42, 0.6);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  opacity: 0;
+  visibility: hidden;
+  transition: all var(--transition-normal);
+}
+
+.modal-overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.modal-card {
+  background-color: var(--color-white);
+  border-radius: var(--radius-xl);
+  width: 100%;
+  max-width: 840px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: var(--shadow-xl);
+  position: relative;
+  transform: scale(0.95);
+  transition: transform var(--transition-normal);
+}
+
+.modal-overlay.active .modal-card {
+  transform: scale(1);
+}
+
+.modal-header {
+  padding: 1.5rem 2rem;
+  border-bottom: 1px solid var(--color-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  background-color: var(--color-white);
+  z-index: 10;
+}
+
+.modal-close-btn {
+  background: var(--color-bg-subtle);
+  border: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--text-primary);
+  transition: background-color var(--transition-fast);
+}
+
+.modal-close-btn:hover {
+  background-color: var(--toyota-red-light);
+  color: var(--toyota-red);
+}
+
+.modal-body {
+  padding: 2rem;
+}
+
+.modal-view-tab {
+  background: var(--color-bg-subtle);
+  border: 1px solid var(--color-border);
+  padding: 0.5rem 1.15rem;
+  border-radius: var(--radius-full);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.modal-view-tab:hover {
+  color: var(--toyota-red);
+  border-color: rgba(235, 10, 30, 0.3);
+}
+
+.modal-view-tab.active {
+  background-color: var(--toyota-red);
+  border-color: var(--toyota-red);
+  color: #FFFFFF;
+  box-shadow: 0 4px 12px rgba(235, 10, 30, 0.25);
+}
+
+.modal-color-swatch {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 0 0 1.5px rgba(0, 0, 0, 0.25);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+  flex-shrink: 0;
+}
+
+.modal-color-swatch:hover, .modal-color-swatch.active {
+  transform: scale(1.18);
+  box-shadow: 0 0 0 2.5px var(--toyota-red), 0 4px 10px rgba(235, 10, 30, 0.35);
+}
+
+.interior-thumb-card {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  background: #FFFFFF;
+  cursor: pointer;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.interior-thumb-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--toyota-red);
+}
+
+.interior-thumb-card img {
+  width: 100%;
+  height: 140px;
+  object-fit: cover;
+  display: block;
+}
+
+.modal-actions-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.85rem;
+}
+
+@media (max-width: 640px) {
+  .modal-actions-grid {
+    grid-template-columns: 1fr;
+    gap: 0.65rem;
+  }
+}
+
+.variant-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.75rem 1rem;
+  background-color: var(--color-bg-light);
+  border-radius: var(--radius-sm);
+  margin-bottom: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.variant-price {
+  color: var(--toyota-red);
+}
+
+/* ==========================================================================
+   16. COMPREHENSIVE RESPONSIVE OPTIMIZATIONS (MOBILE & TABLET)
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   A. TABLET SCREENS (768px to 1039px)
+   -------------------------------------------------------------------------- */
+@media (min-width: 768px) and (max-width: 1039px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    text-align: center;
+  }
+  
+  .hero-description {
+    margin-left: auto;
+    margin-right: auto;
+  }
+  
+  .hero-cta-group {
+    justify-content: center;
+  }
+  
+  .hero-trust-row {
+    justify-content: center;
+  }
+  
+  .hero-visual {
+    max-width: 600px;
+    margin: 0 auto;
+  }
+  
+  .catalog-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .featured-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  
+  .studio-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.5rem;
+    min-width: 0;
+  }
+  
+  .calculator-grid {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+  
+  .consultants-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .location-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   B. MOBILE DEVICES (< 768px)
+   -------------------------------------------------------------------------- */
+@media (max-width: 767px) {
+  /* Container & Section Spacing */
+  .container {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+  
+  .section {
+    padding: 3.75rem 0;
+    scroll-margin-top: 4.25rem;
+  }
+  
+  .section-header {
+    margin-bottom: 2.25rem;
+  }
+  
+  .section-pill {
+    font-size: 0.75rem;
+    padding: 0.35rem 0.85rem;
+  }
+  
+  .section-title {
+    font-size: 1.85rem;
+    line-height: 1.25;
+  }
+  
+  .section-subtitle {
+    font-size: 0.925rem;
+  }
+
+  /* Navbar */
+  .navbar {
+    height: 4.4rem;
+    min-height: 4.4rem;
+  }
+  
+  .brand-logo {
+    margin-left: 0.5rem;
+  }
+
+  .brand-logo img {
+    height: 32px;
+    max-height: 34px;
+  }
+  
+  .nav-actions .btn-primary {
+    display: none !important;
+  }
+  
+  .mobile-toggle {
+    width: 38px;
+    height: 38px;
+  }
+
+  /* Hero Section */
+  .hero-section {
+    padding-top: 5.75rem;
+    padding-bottom: 3.5rem;
+    text-align: center;
+    scroll-margin-top: 4.25rem;
+  }
+  
+  .hero-tag {
+    font-size: 0.725rem;
+    padding: 0.35rem 0.85rem;
+    margin-bottom: 1.15rem;
+  }
+  
+  .hero-title {
+    font-size: 2.1rem;
+    line-height: 1.2;
+    margin-bottom: 1rem;
+  }
+  
+  .hero-description {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin: 0 auto 1.75rem auto;
+  }
+  
+  .hero-cta-group {
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-bottom: 2rem;
+  }
+  
+  .hero-cta-group .btn {
+    width: 100%;
+    padding: 0.85rem 1.5rem;
+    font-size: 0.95rem;
+  }
+  
+  .hero-trust-row {
+    flex-direction: column;
+    gap: 0.75rem;
+    align-items: center;
+    padding-top: 1.25rem;
+  }
+  
+  .trust-item {
+    font-size: 0.8125rem;
+  }
+  
+  .floating-badge {
+    display: none !important;
+  }
+  
+  .hero-image-wrap {
+    border-radius: var(--radius-lg);
+  }
+
+  /* Vehicle Catalog */
+  .catalog-controls {
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+  
+  .filter-pills {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 0.5rem;
+    padding-bottom: 0.5rem;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    width: 100%;
+  }
+  
+  .filter-pills::-webkit-scrollbar {
+    display: none;
+  }
+  
+  .filter-pill {
+    flex-shrink: 0;
+    padding: 0.5rem 0.95rem;
+    font-size: 0.8125rem;
+  }
+  
+  .catalog-search-wrap {
+    width: 100%;
+    min-width: 100%;
+  }
+  
+  .catalog-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+  }
+  
+  .car-card {
+    border-radius: var(--radius-md);
+    background: #FFFFFF;
+  }
+  
+  .car-card-image-wrap {
+    height: 125px;
+    padding: 0.65rem 0.5rem 0.25rem 0.5rem;
+  }
+
+  .car-badge-group {
+    top: 0.4rem;
+    left: 0.4rem;
+    gap: 0.2rem;
+  }
+  
+  .badge-tag {
+    font-size: 0.55rem;
+    padding: 0.12rem 0.35rem;
+  }
+
+  .hybrid-tag {
+    font-size: 0.52rem;
+    padding: 0.1rem 0.3rem;
+  }
+
+  .card-quick-share {
+    padding: 0.25rem;
+    width: 26px;
+    height: 26px;
+    top: 0.4rem;
+    right: 0.4rem;
+    justify-content: center;
+    border-radius: 50%;
+  }
+
+  .card-quick-share span {
+    display: none;
+  }
+
+  .car-card-body {
+    padding: 0.7rem 0.6rem;
+  }
+  
+  .car-category-label {
+    font-size: 0.58rem;
+    margin-bottom: 0;
+  }
+
+  .car-name {
+    font-size: 0.9rem;
+    line-height: 1.25;
+    margin-bottom: 0.25rem;
+    min-height: 2.25rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  
+  .car-tagline {
+    display: none;
+  }
+
+  .car-specs-row {
+    gap: 0.25rem;
+    margin-bottom: 0.45rem;
+    flex-wrap: wrap;
+  }
+
+  .spec-pill {
+    padding: 0.12rem 0.3rem;
+    font-size: 0.6rem;
+    gap: 0.2rem;
+  }
+
+  .spec-pill svg {
+    width: 10px;
+    height: 10px;
+  }
+
+  .car-price-box {
+    padding: 0.45rem 0.5rem;
+    margin-bottom: 0.55rem;
+    border-radius: 8px;
+  }
+
+  .price-label {
+    font-size: 0.52rem;
+  }
+
+  .price-val {
+    font-size: 0.95rem;
+    font-weight: 800;
+  }
+
+  .dp-val {
+    font-size: 0.65rem;
+  }
+  
+  .car-card-actions {
+    display: flex !important;
+    gap: 0.35rem;
+    align-items: center;
+  }
+  
+  .car-card-actions .btn-detail {
+    flex: 1;
+    padding: 0.45rem 0.4rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    border-radius: 8px;
+    text-align: center;
+    white-space: nowrap;
+    border: 1.5px solid var(--color-border);
+    background: #FFFFFF;
+    color: var(--text-primary);
+  }
+
+  .car-card-actions .btn-detail:hover {
+    border-color: var(--toyota-red);
+    color: var(--toyota-red);
+  }
+
+  .car-card-actions .btn-wa {
+    flex: 0 0 34px;
+    width: 34px;
+    height: 34px;
+    min-width: 34px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    background: #25D366;
+    color: #FFFFFF;
+  }
+
+  .car-card-actions .btn-wa .btn-wa-text {
+    display: none;
+  }
+
+  /* Featured Spotlight */
+  .featured-box {
+    padding: 1.5rem;
+    border-radius: var(--radius-lg);
+  }
+  
+  .featured-title {
+    font-size: 1.65rem;
+  }
+  
+  .featured-tagline {
+    font-size: 0.95rem;
+    margin-bottom: 1.25rem;
+  }
+  
+  .featured-specs-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+  }
+  
+  .f-spec-card {
+    padding: 0.75rem;
+  }
+  
+  .f-spec-label {
+    font-size: 0.6875rem;
+  }
+  
+  .f-spec-value {
+    font-size: 0.85rem;
+  }
+  
+  .featured-actions {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  
+  .featured-actions .btn {
+    width: 100%;
+  }
+
+  /* Studio Interaktif 360° */
+  .studio-box {
+    padding: 1.25rem 0.85rem;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+  }
+  
+  .studio-tabs {
+    gap: 0.4rem;
+    padding-bottom: 0.75rem;
+    margin-bottom: 1.25rem;
+    -webkit-overflow-scrolling: touch;
+  }
+  
+  .studio-tab {
+    padding: 0.45rem 0.85rem;
+    font-size: 0.775rem;
+    flex-shrink: 0;
+  }
+  
+  .studio-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+    min-width: 0;
+    width: 100%;
+  }
+
+  .studio-preview {
+    padding: 1rem 0.65rem;
+    border-radius: var(--radius-md);
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    overflow: hidden;
+  }
+
+  .studio-view-toggle {
+    width: 100%;
+    max-width: 260px;
+    gap: 0.4rem;
+    margin-bottom: 0.85rem;
+  }
+
+  .studio-view-toggle .btn {
+    flex: 1;
+    padding: 0.4rem 0.6rem;
+    font-size: 0.775rem;
+    white-space: nowrap;
+    justify-content: center;
+  }
+
+  #studioExtContainer,
+  #studioIntContainer {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-sizing: border-box;
+  }
+  
+  .studio-car-img {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    max-height: 185px;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto;
+  }
+  
+  .studio-color-picker-wrap {
+    margin-top: 1rem;
+    width: 100%;
+  }
+  
+  .studio-color-name {
+    font-size: 0.8125rem;
+    font-weight: 800;
+    text-align: center;
+  }
+
+  .studio-swatches {
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: center;
+    gap: 0.45rem;
+    max-width: 100%;
+    margin: 0 auto;
+    overflow-x: auto;
+    padding: 6px 4px;
+    -webkit-overflow-scrolling: touch;
+  }
+  
+  .color-swatch {
+    width: 28px;
+    height: 28px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    -webkit-tap-highlight-color: transparent;
+    cursor: pointer;
+  }
+  
+  .studio-car-name {
+    font-size: 1.35rem;
+  }
+
+  .studio-car-tagline {
+    font-size: 0.85rem;
+    word-break: break-word;
+  }
+  
+  .studio-price-tag {
+    font-size: 1.4rem;
+    margin-bottom: 1.25rem;
+  }
+  
+  .studio-specs-list {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.65rem;
+    margin-bottom: 1.25rem;
+  }
+  
+  .studio-spec-item {
+    padding: 0.65rem 0.75rem;
+  }
+  
+  .studio-spec-label {
+    font-size: 0.6875rem;
+  }
+  
+  .studio-spec-val {
+    font-size: 0.8125rem;
+  }
+
+  .studio-actions {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.65rem;
+    margin-top: 0.75rem;
+  }
+  
+  .studio-action-btn {
+    padding: 0.75rem 1rem;
+    font-size: 0.875rem;
+  }
+
+  /* Promo Section */
+  .promo-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  
+  .promo-card {
+    padding: 1.5rem;
+    border-radius: var(--radius-lg);
+  }
+  
+  .promo-title {
+    font-size: 1.35rem;
+  }
+
+  /* Kalkulator Simulasi Kredit */
+  .calculator-box {
+    padding: 1.35rem;
+    border-radius: var(--radius-lg);
+  }
+  
+  .calc-results {
+    padding: 1.5rem;
+    border-radius: var(--radius-md);
+  }
+  
+  .calc-monthly-val {
+    font-size: 1.75rem;
+  }
+  
+  .tenor-pills {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.5rem;
+  }
+  
+  .tenor-btn {
+    padding: 0.6rem 0.2rem;
+    font-size: 0.775rem;
+  }
+  
+  .custom-range::-webkit-slider-thumb {
+    width: 28px;
+    height: 28px;
+  }
+
+  /* Sales Consultant & Testimoni */
+  .consultants-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  
+  .consultant-card {
+    padding: 1.5rem;
+    border-radius: var(--radius-lg);
+  }
+  
+  .consultant-photo-wrap {
+    width: 120px;
+    height: 120px;
+  }
+  
+  .testimo-card {
+    flex: 0 0 85vw;
+    padding: 1.5rem;
+    border-radius: var(--radius-lg);
+  }
+
+  /* FAQ */
+  .faq-question {
+    padding: 1.15rem 1.25rem;
+    font-size: 0.95rem;
+  }
+  
+  .faq-answer {
+    padding: 0 1.25rem;
+  }
+  
+  .faq-item.active .faq-answer {
+    padding-bottom: 1.25rem;
+  }
+
+  /* Big CTA Banner */
+  .big-cta-box {
+    padding: 2.75rem 1.25rem;
+    border-radius: var(--radius-lg);
+  }
+  
+  .cta-heading {
+    font-size: 1.85rem;
+  }
+  
+  .cta-subtext {
+    font-size: 0.95rem;
+    margin-bottom: 1.75rem;
+  }
+  
+  .cta-btn-group {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  
+  .cta-btn-group .btn {
+    width: 100%;
+  }
+
+  /* Location Showroom & Footer */
+  .location-info {
+    padding: 1.5rem;
+  }
+  
+  .location-title {
+    font-size: 1.45rem;
+  }
+  
+  .location-map-wrap {
+    min-height: 280px;
+  }
+  
+  .footer {
+    padding: 4rem 0 2rem 0;
+  }
+  
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    margin-bottom: 2.5rem;
+  }
+  
+  .footer-bottom {
+    text-align: center;
+    font-size: 0.8125rem;
+  }
+
+  /* Floating WhatsApp Button & Popup */
+  .floating-wa-btn {
+    bottom: 1.25rem;
+    right: 1.25rem;
+    width: 52px;
+    height: 52px;
+  }
+  
+  .floating-wa-btn svg {
+    width: 28px;
+    height: 28px;
+  }
+  
+  .floating-wa-tooltip {
+    display: none;
+  }
+  
+  .wa-chat-popup {
+    right: 1rem;
+    bottom: 5.25rem;
+    width: calc(100vw - 2rem);
+    max-width: 340px;
+  }
+  
+  .live-toast {
+    left: 1rem;
+    right: 1rem;
+    bottom: 5.25rem;
+    max-width: calc(100vw - 2rem);
+  }
+
+  /* Modals */
+  .modal-overlay {
+    padding: 0.5rem;
+    align-items: flex-end;
+  }
+  
+  .modal-card {
+    max-height: 92vh;
+    border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+    padding-bottom: calc(1rem + env(safe-area-inset-bottom, 10px));
+  }
+  
+  .modal-header {
+    padding: 1rem 1.25rem;
+  }
+
+  .modal-close-btn {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    border-radius: 50%;
+  }
+  
+  .modal-body {
+    padding: 1.15rem 1.25rem 2.5rem;
+  }
+
+  .modal-view-tabs {
+    overflow-x: auto;
+    padding-bottom: 0.5rem;
+    scrollbar-width: none;
+  }
+
+  .modal-view-tab {
+    padding: 0.45rem 0.95rem;
+    font-size: 0.8rem;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .modal-color-swatch {
+    width: 28px;
+    height: 28px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  #modalColorPalette {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    justify-content: center !important;
+    gap: 0.45rem !important;
+    overflow-x: auto !important;
+    padding: 6px 4px !important;
+    -webkit-overflow-scrolling: touch !important;
+  }
+  
+  .modal-actions-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.85rem;
+}
+
+@media (max-width: 640px) {
+  .modal-actions-grid {
+    grid-template-columns: 1fr;
+    gap: 0.65rem;
+  }
+}
+
+.variant-row {
+    font-size: 0.8125rem;
+    padding: 0.65rem 0.75rem;
+  }
+}
+
+/* ==========================================================================
+   19. VISITOR QUESTIONNAIRE MODAL (FULL SCROLLABLE & RESPONSIVE)
+   ========================================================================== */
+.modal-overlay#visitorQuestionnaireModal {
+  overflow-y: auto !important;
+  -webkit-overflow-scrolling: touch !important;
+  overscroll-behavior: contain !important;
+}
+
+.visitor-gate-card {
+  animation: modalPopIn 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  max-height: 85vh !important;
+  max-height: 85dvh !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  -webkit-overflow-scrolling: touch !important;
+  overscroll-behavior: contain !important;
+  touch-action: pan-y !important;
+  display: flex !important;
+  flex-direction: column !important;
+  position: relative !important;
+}
+
+.visitor-modal-header {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 20 !important;
+  flex-shrink: 0 !important;
+  border-radius: 24px 24px 0 0 !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15) !important;
+}
+
+.visitor-gate-card .modal-body {
+  flex: 1 1 auto !important;
+  overflow-y: visible !important;
+  padding-bottom: 2.5rem !important;
+}
+
+/* Custom Red-Themed Scrollbar for the Questionnaire */
+.visitor-gate-card::-webkit-scrollbar {
+  width: 6px;
+}
+.visitor-gate-card::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.04);
+}
+.visitor-gate-card::-webkit-scrollbar-thumb {
+  background: rgba(235, 10, 30, 0.45);
+  border-radius: 6px;
+}
+.visitor-gate-card::-webkit-scrollbar-thumb:hover {
+  background: var(--toyota-red);
+}
+
+@keyframes modalPopIn {
+  from {
+    opacity: 0;
+    transform: scale(0.92) translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes pulseGlow {
+  0% { transform: scale(0.95); opacity: 0.8; }
+  50% { transform: scale(1.2); opacity: 1; }
+  100% { transform: scale(0.95); opacity: 0.8; }
+}
+
+@media (max-width: 640px) {
+  .modal-overlay#visitorQuestionnaireModal {
+    padding: 0 !important;
+    align-items: flex-end !important;
+  }
+
+  .visitor-gate-card {
+    max-height: 88vh !important;
+    max-height: 88dvh !important;
+    border-radius: 20px 20px 0 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+  }
+
+  .visitor-modal-header {
+    padding: 1.1rem 1.25rem 0.95rem !important;
+    border-radius: 20px 20px 0 0 !important;
+  }
+
+  .visitor-modal-header h3 {
+    font-size: 1.15rem !important;
+    margin-bottom: 0.2rem !important;
+  }
+
+  .visitor-modal-header p {
+    font-size: 0.785rem !important;
+    line-height: 1.35 !important;
+  }
+
+  .visitor-gate-card .modal-body {
+    padding: 1rem 1.25rem calc(2.25rem + env(safe-area-inset-bottom, 16px)) !important;
+  }
+
+  .visitor-gate-card .form-row {
+    grid-template-columns: 1fr !important;
+    gap: 0.75rem !important;
+  }
+
+  .visitor-gate-card .form-group {
+    margin-bottom: 0;
+  }
+}
+
+/* Hide floating WA & bottom nav when any modal or drawer is active */
+body.modal-open .floating-wa-btn,
+body.modal-open .mobile-bottom-nav,
+body.modal-open .wa-chat-popup,
+body.drawer-open .floating-wa-btn,
+body.drawer-open .mobile-bottom-nav,
+body.drawer-open .wa-chat-popup {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  transform: translateY(20px) !important;
+  transition: opacity 0.2s ease, visibility 0.2s ease, transform 0.2s ease;
+}
+
+/* Section scroll margins for fixed header clearance */
+#hero, #katalog, #featured, #studio, #promo, #keunggulan, #simulasi, #sales, #testimoni, #faq, #lokasi {
+  scroll-margin-top: 75px;
+}
+
+/* ==========================================================================
+   20. MOBILE BOTTOM NAVIGATION BAR & PWA MOBILE EXPERIENCE
+   ========================================================================== */
+.mobile-bottom-nav {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  body {
+    padding-bottom: calc(4rem + env(safe-area-inset-bottom, 12px));
+  }
+
+  .mobile-bottom-nav {
+    display: flex;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: calc(3.75rem + env(safe-area-inset-bottom, 0px));
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-top: 1px solid rgba(0, 0, 0, 0.08);
+    box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.07);
+    z-index: 990;
+    align-items: center;
+    justify-content: space-around;
+  }
+
+  .m-bottom-tab {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    flex: 1;
+    height: 100%;
+    color: #64748B;
+    text-decoration: none;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    transition: all 0.18s ease;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .m-bottom-tab svg {
+    transition: transform 0.18s ease, stroke 0.18s ease;
+  }
+
+  .m-bottom-tab.active {
+    color: var(--toyota-red);
+    font-weight: 800;
+  }
+
+  .m-bottom-tab.active svg {
+    transform: translateY(-2px) scale(1.1);
+    stroke: var(--toyota-red);
+  }
+
+  .m-bottom-tab:active {
+    transform: scale(0.92);
+  }
+
+  .m-tab-wa {
+    color: #128C7E;
+  }
+
+  .m-tab-wa-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: #25D366;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 8px rgba(37, 211, 102, 0.35);
+  }
+
+  .m-tab-wa span {
+    font-weight: 700;
+    color: #0F5132;
+  }
+
+  /* Floating WhatsApp Button & Popup adjusted above bottom nav */
+  .floating-wa-btn {
+    bottom: calc(4.35rem + env(safe-area-inset-bottom, 8px)) !important;
+    right: 1rem !important;
+    width: 48px !important;
+    height: 48px !important;
+  }
+
+  .wa-chat-popup {
+    bottom: calc(4.75rem + env(safe-area-inset-bottom, 8px)) !important;
+    right: 0.75rem !important;
+  }
+
+  .live-toast {
+    bottom: calc(4.75rem + env(safe-area-inset-bottom, 8px)) !important;
+  }
+}
+
+/* ==========================================================================
+   20. OFFICIAL BROCHURE FULL-BACKGROUND BILLBOARD SHOWCASE
+   ========================================================================== */
+.brosur-section {
+  background-color: var(--color-bg-light);
+  position: relative;
+  overflow: hidden;
+  padding: 5rem 0;
+}
+
+.brosur-header-container {
+  max-width: 1240px;
+  margin: 0 auto 2.25rem;
+  padding: 0 1.5rem;
+  text-align: center;
+}
+
+.brosur-filter-pills {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 1.5rem;
+}
+
+.brosur-filter-pill {
+  padding: 0.55rem 1.25rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  border-radius: var(--radius-full);
+  border: 1.5px solid var(--color-border);
+  background-color: var(--color-white);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  user-select: none;
+}
+
+.brosur-filter-pill:hover {
+  border-color: var(--toyota-red);
+  color: var(--toyota-red);
+  transform: translateY(-2px);
+}
+
+.brosur-filter-pill.active {
+  background-color: var(--toyota-red);
+  border-color: var(--toyota-red);
+  color: var(--color-white);
+  box-shadow: 0 4px 14px rgba(235, 10, 30, 0.3);
+}
+
+/* Billboard Wrapper */
+.brosur-billboard-wrapper {
+  position: relative;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+.brosur-billboard-viewport {
+  position: relative;
+  width: 100%;
+  border-radius: 24px;
+  overflow: hidden;
+  background-color: #0F172A;
+  box-shadow: 0 25px 60px -12px rgba(15, 23, 42, 0.25), 0 10px 25px -5px rgba(235, 10, 30, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Continuous Progress Bar Top */
+.brosur-progress-bar-wrap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.2);
+  z-index: 10;
+}
+
+.brosur-progress-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #EB0A1E, #FF3B4E);
+  box-shadow: 0 0 10px rgba(235, 10, 30, 0.8);
+  transition: width 0.08s linear;
+}
+
+/* Billboard Track */
+.brosur-billboard-track {
+  display: flex;
+  width: 100%;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+/* Individual Full-Background Slide */
+.brosur-billboard-slide {
+  position: relative;
+  flex: 0 0 100%;
+  width: 100%;
+  height: 580px;
+  overflow: hidden;
+  user-select: none;
+  background-color: #090D16;
+}
+
+/* Ambient Background Blur */
+.brosur-bg-blur {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: blur(28px) brightness(0.38);
+  transform: scale(1.15);
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Main Full-Size Poster Image */
+.brosur-main-poster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  z-index: 2;
+  cursor: pointer;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Special containment for portrait poster (Camry) */
+.brosur-billboard-slide[data-orientation="portrait"] .brosur-main-poster {
+  object-fit: contain;
+  max-width: 92%;
+  max-height: 94%;
+  margin: auto;
+  border-radius: 12px;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.7);
+}
+
+.brosur-billboard-slide:hover .brosur-main-poster {
+  transform: scale(1.015);
+}
+
+/* Top & Bottom Vignettes */
+.brosur-overlay-top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 110px;
+  background: linear-gradient(180deg, rgba(15, 23, 42, 0.75) 0%, rgba(15, 23, 42, 0) 100%);
+  z-index: 3;
+  pointer-events: none;
+}
+
+.brosur-overlay-bottom {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 140px;
+  background: linear-gradient(0deg, rgba(15, 23, 42, 0.88) 0%, rgba(15, 23, 42, 0) 100%);
+  z-index: 3;
+  pointer-events: none;
+}
+
+/* Top Bar Inside Slide */
+.brosur-top-bar {
+  position: absolute;
+  top: 20px;
+  left: 24px;
+  right: 24px;
+  z-index: 5;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  pointer-events: auto;
+}
+
+.brosur-top-left-info {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(15, 23, 42, 0.72);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  padding: 6px 18px 6px 8px;
+  border-radius: var(--radius-full);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+}
+
+.tag-pill {
+  background: var(--toyota-red);
+  color: #FFFFFF;
+  font-size: 0.725rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 5px 12px;
+  border-radius: var(--radius-full);
+}
+
+.tag-pill.hybrid {
+  background: #0284C7;
+}
+
+.tag-pill.sports {
+  background: #111827;
+  border: 1px solid #DC2626;
+}
+
+.tag-title {
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: #FFFFFF;
+  letter-spacing: -0.01em;
+}
+
+.brosur-top-counter {
+  background: rgba(15, 23, 42, 0.72);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  padding: 6px 14px;
+  border-radius: var(--radius-full);
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  color: #FFFFFF;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+}
+
+/* Bottom Bar Inside Slide */
+.brosur-bottom-bar {
+  position: absolute;
+  bottom: 20px;
+  left: 24px;
+  right: 24px;
+  z-index: 5;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  pointer-events: auto;
+}
+
+.brosur-bottom-info-pill {
+  background: rgba(15, 23, 42, 0.8);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  padding: 8px 18px;
+  border-radius: var(--radius-full);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #F8FAFC;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+.dot-green {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #10B981;
+  box-shadow: 0 0 10px #10B981;
+  flex-shrink: 0;
+}
+
+.brosur-actions {
+  display: flex;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.btn-billboard {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: var(--radius-full);
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  transition: all var(--transition-fast);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+}
+
+.btn-billboard.btn-pdf {
+  background: #FFFFFF;
+  color: #0F172A;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.btn-billboard.btn-pdf:hover {
+  background: #F1F5F9;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+}
+
+.btn-billboard.btn-wa {
+  background: #25D366;
+  color: #FFFFFF;
+  border: none;
+}
+
+.btn-billboard.btn-wa:hover {
+  background: #20BD5A;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(37, 211, 102, 0.45);
+}
+
+.btn-billboard.btn-zoom {
+  background: rgba(15, 23, 42, 0.75);
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.btn-billboard.btn-zoom:hover {
+  background: rgba(15, 23, 42, 0.95);
+  border-color: #FFFFFF;
+  transform: translateY(-2px);
+}
+
+/* Edge Navigation Chevrons */
+.brosur-nav-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: rgba(15, 23, 42, 0.72);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1.5px solid rgba(255, 255, 255, 0.2);
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 10;
+  transition: all var(--transition-fast);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+.brosur-nav-arrow:hover {
+  background: var(--toyota-red);
+  border-color: var(--toyota-red);
+  transform: translateY(-50%) scale(1.08);
+  box-shadow: 0 10px 28px rgba(235, 10, 30, 0.45);
+}
+
+.brosur-nav-arrow.prev {
+  left: 2.25rem;
+}
+
+.brosur-nav-arrow.next {
+  right: 2.25rem;
+}
+
+/* Bottom Pagination & Play/Pause */
+.brosur-pagination-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+}
+
+.brosur-dots {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  max-width: 400px;
+  overflow-x: auto;
+  padding: 4px;
+}
+
+.brosur-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-border);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  border: none;
+  padding: 0;
+}
+
+.brosur-dot.active {
+  width: 24px;
+  background-color: var(--toyota-red);
+  box-shadow: 0 2px 8px rgba(235, 10, 30, 0.4);
+}
+
+.brosur-play-btn {
+  background: var(--color-white);
+  border: 1.5px solid var(--color-border);
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  box-shadow: var(--shadow-sm);
+}
+
+.brosur-play-btn:hover {
+  border-color: var(--toyota-red);
+  color: var(--toyota-red);
+  transform: scale(1.08);
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .brosur-billboard-slide {
+    height: 480px;
+  }
+  .brosur-bottom-info-pill {
+    display: none;
+  }
+  .brosur-nav-arrow.prev {
+    left: 1.25rem;
+  }
+  .brosur-nav-arrow.next {
+    right: 1.25rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .brosur-billboard-slide {
+    height: 400px;
+  }
+  .tag-title {
+    font-size: 0.8rem;
+    max-width: 170px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .brosur-top-bar {
+    top: 14px;
+    left: 14px;
+    right: 14px;
+  }
+  .brosur-bottom-bar {
+    bottom: 14px;
+    left: 14px;
+    right: 14px;
+    justify-content: center;
+  }
+  .btn-billboard span {
+    display: none;
+  }
+  .btn-billboard {
+    padding: 10px 12px;
+  }
+  .brosur-nav-arrow {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+/* ==========================================================================
+   2. HERO FULL-WIDTH EDGE-TO-EDGE BANNER SLIDER (TOYOTA ASTRA STYLE)
+   ========================================================================== */
+.hero-slider-section {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background-color: #F5F3F0;
+  margin: 0;
+  padding: 0;
+  padding-top: 68px; /* Offset for fixed navbar */
+}
+
+.hero-slider-viewport {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background-color: #F5F3F0;
+  transition: height 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hero-slider-track {
+  display: flex;
+  width: 100%;
+  align-items: flex-start;
+  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+.hero-slide {
+  position: relative;
+  flex: 0 0 100%;
+  width: 100%;
+  overflow: hidden;
+  user-select: none;
+  background-color: #F5F3F0;
+}
+
+/* Ambient Blur Layer */
+.hero-slide-blur-bg {
+  display: none !important;
+}
+
+/* Main Poster Image - 100% FULL-WIDTH EDGE-TO-EDGE & UNCLIPPED */
+.hero-slide-img {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Portrait orientation override (Camry) */
+.hero-slide[data-orientation="portrait"] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #070B10;
+}
+
+.hero-slide[data-orientation="portrait"] .hero-slide-img {
+  width: auto;
+  max-height: 80vh;
+  margin: 0 auto;
+}
+
+/* Nav Chevrons (Toyota Astra Translucent Style) */
+.hero-slider-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 46px;
+  height: 52px;
+  background: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: none;
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 10;
+  transition: all 0.2s ease;
+  border-radius: 6px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+}
+
+.hero-slider-arrow:hover {
+  background: rgba(235, 10, 30, 0.85);
+  color: #FFFFFF;
+  transform: translateY(-50%) scale(1.05);
+}
+
+.hero-slider-arrow.prev { left: 20px; }
+.hero-slider-arrow.next { right: 20px; }
+
+/* Top Animated Progress Bar */
+.hero-slider-progress-wrap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: rgba(0, 0, 0, 0.08);
+  z-index: 10;
+}
+
+.hero-slider-progress {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #EB0A1E, #FF4D5E);
+  transition: width 0.08s linear;
+}
+
+/* Dedicated Action Bar Below Banner (No Text Obscured) */
+.hero-bottom-action-bar {
+  background: #FAFAF8;
+  border-bottom: 1px solid var(--color-border);
+  padding: 0.85rem 0;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+  position: relative;
+  z-index: 5;
+}
+
+.hero-bottom-bar-inner {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.hero-active-info {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.hero-active-pill {
+  background: var(--toyota-red);
+  color: #FFFFFF;
+  font-size: 0.75rem;
+  font-weight: 800;
+  padding: 4px 12px;
+  border-radius: var(--radius-full);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.hero-active-name {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #0F172A;
+}
+
+.hero-slider-dots {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  max-width: 340px;
+  overflow-x: auto;
+  padding: 4px;
+}
+
+.hero-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background: var(--color-border);
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  transition: all 0.2s ease;
+}
+
+.hero-dot.active {
+  width: 22px;
+  background: var(--toyota-red);
+  box-shadow: 0 0 8px rgba(235, 10, 30, 0.5);
+}
+
+.hero-active-actions {
+  display: flex;
+  gap: 0.65rem;
+}
+
+.btn-hero-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 18px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.btn-hero-action.btn-wa {
+  background: #25D366;
+  color: #FFFFFF;
+  border: none;
+}
+.btn-hero-action.btn-wa:hover {
+  background: #20BD5A;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(37, 211, 102, 0.35);
+}
+
+.btn-hero-action.btn-pdf {
+  background: #F5F3F0;
+  color: #0F172A;
+  border: 1.5px solid var(--color-border);
+}
+.btn-hero-action.btn-pdf:hover {
+  background: #FFFFFF;
+  border-color: #0F172A;
+  transform: translateY(-2px);
+}
+
+.btn-hero-action.btn-catalog {
+  background: #0F172A;
+  color: #FFFFFF;
+  border: none;
+}
+.btn-hero-action.btn-catalog:hover {
+  background: var(--toyota-red);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(235, 10, 30, 0.3);
+}
+
+/* Trust Bar Right Below */
+.hero-trust-bar {
+  background: #FAFAF8;
+  border-bottom: 1px solid var(--color-border);
+  padding: 1.15rem 0;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+
+.hero-trust-bar-inner {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+}
+
+.hero-trust-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.hero-trust-pill svg {
+  color: var(--toyota-red);
+  flex-shrink: 0;
+}
+
+@media (max-width: 768px) {
+  .hero-slider-section {
+    padding-top: 62px;
+  }
+  .hero-slider-viewport {
+    height: auto;
+  }
+  .hero-slider-arrow {
+    width: 34px;
+    height: 40px;
+  }
+  .hero-slider-arrow.prev { left: 6px; }
+  .hero-slider-arrow.next { right: 6px; }
+  .hero-bottom-bar-inner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.75rem;
+    padding: 0 1rem;
+  }
+  .hero-active-info {
+    justify-content: space-between;
+  }
+  .hero-active-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+  }
+  .btn-hero-action.btn-catalog {
+    display: none;
+  }
+  .hero-slider-dots {
+    display: none;
+  }
+  .hero-trust-bar-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.65rem 1rem;
+    padding: 0 1rem;
+  }
+  .hero-trust-pill {
+    font-size: 0.75rem;
+    gap: 0.45rem;
+  }
+  .hero-trust-pill svg {
+    width: 16px;
+    height: 16px;
+  }
+}

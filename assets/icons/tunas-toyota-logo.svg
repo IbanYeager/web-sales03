@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 60" fill="none">
+  <!-- Toyota Emblem -->
+  <g transform="translate(5, 5)">
+    <!-- Outer Ellipse -->
+    <ellipse cx="25" cy="25" rx="24" ry="18" stroke="#EB0A1E" stroke-width="4.5" fill="none"/>
+    <!-- Top Inner Vertical-ish Ellipse -->
+    <ellipse cx="25" cy="18" rx="14" ry="8.5" stroke="#EB0A1E" stroke-width="4" fill="none"/>
+    <!-- Central Vertical Ellipse -->
+    <ellipse cx="25" cy="25" rx="7.5" ry="15" stroke="#EB0A1E" stroke-width="4" fill="none"/>
+  </g>
+  <!-- Text: TUNAS TOYOTA -->
+  <text x="64" y="27" font-family="'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif" font-weight="900" font-size="20" letter-spacing="0.5" fill="#0F172A">TUNAS <tspan fill="#EB0A1E">TOYOTA</tspan></text>
+  <!-- Text: KIARA CONDONG -->
+  <text x="65" y="44" font-family="'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif" font-weight="700" font-size="10.5" letter-spacing="2.5" fill="#64748B">KIARA CONDONG • BANDUNG</text>
+</svg>
